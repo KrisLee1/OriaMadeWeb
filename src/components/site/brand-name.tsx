@@ -1,4 +1,4 @@
-type Brand = 'Oria' | 'OriaTheme' | 'OriaTab' | 'OriaTunnel'
+type Brand = 'Oria' | 'OriaTheme' | 'OriaTab' | 'OriaSSH'
 
 export function BrandName({name='Oria'}:{name?:Brand}) {
  const product=name.slice(4)

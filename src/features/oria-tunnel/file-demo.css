@@ -74,3 +74,8 @@
   position: fixed; z-index: 200; display: block; padding: 6px;
   pointer-events: none; transform: translate(-50%,-50%);
 }
+
+.file-endpoint-label { display: inline-flex; gap: 8px; align-items: center; min-width: 0; max-width: 100%; }
+.file-endpoint-label svg { flex: none; }
+.file-endpoint-label > span, .file-endpoint-label small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-endpoint-label small { max-width: 50%; color: var(--oria-color-muted-fg); font-size: inherit; }

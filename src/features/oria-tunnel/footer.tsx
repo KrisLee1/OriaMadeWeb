@@ -9,10 +9,10 @@ import {tunnelContent} from './content'
 import {downloadCopy} from './download-copy'
 import {tunnelRelease} from './release'
 
-const repository = 'https://github.com/KrisLee1/OriaTunnel'
+const repository = 'https://github.com/KrisLee1/OriaSSH'
 
 export function TunnelFooter({locale}: {locale: Locale}) {
-  const home = localizedPath(locale, '/oria-tunnel')
+  const home = localizedPath(locale, '/oria-ssh')
   const features = localize(locale, 'Features')
   const support = localize(locale, 'Support')
   const collection = localize(locale, 'Oria collection', 'Oria 系列')
@@ -24,9 +24,9 @@ export function TunnelFooter({locale}: {locale: Locale}) {
         <div className="tunnel-footer-about">
           <Link className="tunnel-footer-brand" href={home}>
             <img src="/products/oria-tunnel/logo.svg" width={32} height={32} alt=""/>
-            <BrandName name="OriaTunnel"/>
+            <BrandName name="OriaSSH"/>
           </Link>
-          <p>{localize(locale, 'Manage SSH tunnels, remote services, terminals, file transfers and remote desktops together in OriaTunnel.')}</p>
+          <p>{localize(locale, 'OriaSSH brings terminal sessions, files, and remote services together for each SSH host.')}</p>
           <small className="tunnel-footer-credits">
             <span>© 2026 KrisLee</span><span aria-hidden="true">·</span>
             <a rel="license" href={repository+'/blob/master/LICENSE'}>GPL-3.0-only</a>
@@ -43,7 +43,7 @@ export function TunnelFooter({locale}: {locale: Locale}) {
           </nav>
           <nav aria-label={collection}><h2>{collection}</h2>
             <Link href={localizedPath(locale)}>{localize(locale,'Oria home','Oria 首页')}</Link>
-            {products.filter(p=>p.slug!=='oria-tunnel').map(p=><Link key={p.slug} href={localizedPath(locale,'/'+p.slug)}>{p.name}</Link>)}
+            {products.filter(p=>p.slug!=='oria-ssh').map(p=><Link key={p.slug} href={localizedPath(locale,'/'+p.slug)}>{p.name}</Link>)}
           </nav>
         </div>
       </div>

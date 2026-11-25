@@ -49,21 +49,21 @@ OriaTheme 是全站唯一持久主题状态源。44 个 OriaTheme 预设与迁�
 
 使用 Cloudflare Workers 与 OpenNext，保留 Next.js 和静态预渲染。静态缓存使用 Workers Static Assets，不引入 R2、KV、数据库或 CMS。GitHub Actions 负责检查，Cloudflare Workers Builds 关联 main 自动部署。主域名为 oriamade.com；www.oriamade.com、oriamade.cn 与 www.oriamade.cn 均通过 Cloudflare 代理 DNS 和边缘规则执行保留路径与查询参数的 301 跳转。当前实际接入状态见项目状态，操作见部署指南。
 
-## Tunnel 演示边界
+## OriaSSH 演示边界
 
-官网用独立数据重建原应用的五页工作区与停靠终端。原生窗口以 1178 × 780 排版，图谱内部 viewport 单独缩放，再随官网容器同比展示。主题、模式和语言继续由站点 Provider 管理。状态、分组、搜索、复选框、批量演示启停和暂停动态均为浏览器会话内交互；不会发起连接或执行命令。停止／失败连线为中性虚线；建立过程为规则色流动虚线；监听为规则色实线与 2800ms 光带。减少动态效果时保留静态状态并停用流动。
+`/oria-ssh` 和本地化子路径是产品的正式入口。Next.js 在语言重写前将旧产品前缀永久重定向到新前缀，并保留下载子路径和查询参数。
+
+`workspace-tour.tsx` 在 FeatureTour 内加载具有独立来源的沙盒 iframe。画布使用 OriaSSH 的 React Flow 节点、服务、端点浮卡、日志及 WirePower/WireLight。Tauri 模块在构建时全部替换为内存适配器。示例画布和实际下载清单独立维护。父页仅与所属 iframe 同步主题、导览与模拟状态，终端、文件和 VNC 入口定位到对应官网章节。重建方式与固定来源见 [迁移说明](MIGRATION.md#oriassh-10-连接图)。
 
 ## 顶栏与下载
 
 首页、Theme 与 Tunnel 共用滚动材质状态，始终固定可见。顶栏页顶透明，滚动后成为主题悬浮层；产品导航内容仍归各模块。Positioner 层级高于顶栏和移动导航。品牌字由 BrandName 统一管理。
 
-`/oria-tunnel/download` 使用静态清单，当前固定为 GitHub v0.5.0，不在访问时请求 latest。页面列出 Windows x64/ARM64 的 EXE 和 macOS Apple Silicon/Intel 的 DMG。系统和架构识别仅在浏览器本地选择链接，不上传设备信息；信息不足时进入平台选择区，不猜测 Mac 芯片。首页和顶栏提供八语言下载入口；页脚提供发布说明、历史版本和产品导航。
+`/oria-ssh/download` 使用静态清单，当前固定为 GitHub v1.0.0，不在访问时请求 latest。页面列出 Windows x64/ARM64 的 EXE 和 macOS Apple Silicon/Intel 的 DMG。系统和架构识别仅在浏览器本地选择链接，不上传设备信息；信息不足时进入平台选择区，不猜测 Mac 芯片。首页和顶栏提供八语言下载入口；页脚提供发布说明、历史版本和产品导航。
 
 ## 浏览器标签
 
 `pageMetadata` 按路由确定产品身份。首页和产品首页以品牌名为标题，子页采用“本地化页面名称 · 产品名”，不重复追加 Oria。Open Graph 使用同一标题。首页使用 Oria 圆环图标，三个产品及其子页使用各自纯图标；根目录提供 SVG 与 32px ICO。404 标题统一为 404 · Oria。
-
-Tunnel 官网同步 v0.1.1 的主机关联服务、独立服务端口与 D 代理浏览器说明。演示服务按主机分组，共享服务选择同步；D 在模拟监听时可选择 Chrome、Edge、Firefox，仅显示模拟提示。单条规则按钮与同一份状态同步启停，图谱、列表、计数、批量和场景选择共用工作区内存状态。下载页的历史版本区使用 v0.2.0 文件工作区说明，更早版本由官方 GitHub 发布归档提供。
 
 ## OriaTab 演示与阅读页面
 

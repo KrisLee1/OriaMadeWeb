@@ -1,61 +1,14 @@
 import type {Locale} from '@/i18n/config'
-import type {DemoView} from './demo'
 
-export const workspaceGuide = {
-  'zh-CN': {
-    map: '沿连线查看本机端口、SSH 主机和远端服务。用缩放控件查看端点，在线路卡片上启停转发。',
-    forwards: '按名称或端口筛选转发规则。核对两端地址，点击启动或停止，连接图会同步更新。',
-    services: '按主机浏览服务与常用命令。勾选一项服务，可以看到其他主机下的同一服务同步选中。',
-    hosts: '用主机名、地址或标签筛选 SSH 主机，查看登录用户与认证方式，也可以按标签分组。',
-    logs: '按主机查看转发日志，筛选规则名称即可找到对应的状态、时间和重试记录。',
-  },
-  en: {
-    map: 'Follow the lines from local ports to SSH hosts and remote services. Zoom in to inspect an endpoint or start a forward on its card.',
-    forwards: 'Filter rules by name or port. Check both endpoints, then start or stop a forward. The map reflects the change.',
-    services: 'Browse services and commands by host. Select a shared service to select it across all its hosts.',
-    hosts: 'Search hosts by name, address or tag. Inspect the login and authentication method, or group hosts by tag.',
-    logs: 'Browse forwarding events by host. Filter by rule name to find its status, timestamp and retry count.',
-  },
-  'zh-TW': {
-    map: '沿連線查看本機連接埠、SSH 主機與遠端服務。縮放檢視端點，在規則卡片上啟停轉送。',
-    forwards: '依名稱或連接埠篩選規則。核對兩端位址後啟動或停止轉送，連線圖會同步更新。',
-    services: '依主機瀏覽服務與常用指令。勾選共用服務時，其他主機下的相同服務也會同步選取。',
-    hosts: '依名稱、位址或標籤搜尋 SSH 主機，查看登入帳號與驗證方式，或依標籤分組。',
-    logs: '依主機查看轉送記錄，以規則名稱篩選狀態、時間與重試次數。',
-  },
-  ja: {
-    map: '接続線でローカルポートと SSH ホスト、サービスの関係を確認。拡大して接続先を調べ、カードから転送を開始できます。',
-    forwards: '名前やポートでルールを絞り込み、両端を確認して転送を開始・停止します。変更はマップにも反映されます。',
-    services: 'ホスト別にサービスとコマンドを表示。共有サービスにチェックを入れると、他のホストでも同じサービスが選択されます。',
-    hosts: '名前、アドレス、タグで SSH ホストを検索。ログイン名と認証方法を確認し、タグ別にグループ化できます。',
-    logs: 'ホスト別に転送ログを表示。ルール名で絞り込むと、状態、時刻、再試行回数を確認できます。',
-  },
-  ko: {
-    map: '연결선을 따라 로컬 포트, SSH 호스트, 서비스를 확인하세요. 확대해 끝점을 살펴보고 카드에서 포워딩을 시작할 수 있습니다.',
-    forwards: '이름이나 포트로 규칙을 찾고 양쪽 주소를 확인하세요. 포워딩을 시작하거나 중지하면 연결도에도 반영됩니다.',
-    services: '호스트별 서비스와 명령을 확인하세요. 공유 서비스를 선택하면 다른 호스트의 같은 서비스도 선택됩니다.',
-    hosts: '이름, 주소 또는 태그로 SSH 호스트를 찾고 로그인 계정과 인증 방식을 확인하세요. 태그별로 묶을 수도 있습니다.',
-    logs: '호스트별 포워딩 로그를 확인하세요. 규칙 이름으로 상태와 시각, 재시도 횟수를 찾을 수 있습니다.',
-  },
-  de: {
-    map: 'Folge den Linien von lokalen Ports zu SSH-Hosts und Diensten. Zoome zu einem Endpunkt oder starte eine Weiterleitung direkt auf der Karte.',
-    forwards: 'Filtere Regeln nach Namen oder Port. Prüfe beide Endpunkte und starte oder stoppe eine Weiterleitung. Die Karte zeigt den neuen Zustand.',
-    services: 'Sieh dir Dienste und Befehle je Host an. Wähle einen gemeinsamen Dienst aus, um ihn auf allen zugehörigen Hosts zu markieren.',
-    hosts: 'Suche SSH-Hosts nach Namen, Adresse oder Tag. Prüfe Anmeldung und Authentifizierung oder gruppiere Hosts nach Tags.',
-    logs: 'Sieh dir Ereignisse je Host an. Filtere nach Regelnamen, um Status, Zeitpunkt und Wiederholungen zu finden.',
-  },
-  fr: {
-    map: 'Suivez les lignes entre ports locaux, hôtes SSH et services. Zoomez sur un point de connexion ou lancez une redirection depuis sa fiche.',
-    forwards: 'Filtrez les règles par nom ou par port. Vérifiez les deux adresses, puis lancez ou arrêtez la redirection. La carte se met à jour.',
-    services: 'Parcourez les services et leurs commandes par hôte. Cochez un service partagé pour le sélectionner sur tous ses hôtes.',
-    hosts: 'Recherchez les hôtes SSH par nom, adresse ou étiquette. Consultez le compte et le mode d’authentification, ou regroupez les hôtes par étiquette.',
-    logs: 'Consultez les événements par hôte. Filtrez par nom de règle pour retrouver l’état, l’heure et le nombre de tentatives.',
-  },
-  ru: {
-    map: 'Проследите путь от локальных портов к SSH-хостам и сервисам. Увеличьте карту для просмотра адреса или запустите перенаправление с карточки.',
-    forwards: 'Найдите правило по имени или порту. Проверьте оба адреса и запустите или остановите перенаправление. Карта отразит изменение.',
-    services: 'Просматривайте сервисы и команды по хостам. Отметьте общий сервис, и он будет выбран на всех связанных хостах.',
-    hosts: 'Ищите SSH-хосты по имени, адресу или метке. Проверьте пользователя и способ аутентификации или сгруппируйте хосты по меткам.',
-    logs: 'Просматривайте события по хостам. Фильтр по имени правила поможет найти состояние, время и число повторных попыток.',
-  },
-} satisfies Record<Locale, Record<DemoView, string>>
+type Guide = {host: string; users: string; usersTitle: string; service: string; forward: string; logs: string; logTitle: string; traffic: string}
+
+export const workspaceGuide: Record<Locale, Guide> = {
+  'zh-CN': {host:'查看 home-lab 的 SSH 地址及其托管的服务。', usersTitle:'多用户切换', users:'在 home-lab 的钥匙菜单中切换 demo 和 analyst，主机地址会显示当前 SSH 用户。', service:'home-lab 上运行着 TigerVNC 和 JupyterLab。点服务名称可查看详情。', forward:'从此电脑连到 JupyterLab，再启动和停止转发。观察 18888 → 8888 的连线随状态变化。',logTitle:'主机日志',logs:'查看 home-lab 的活动时间线。按服务、转发或状态筛选，核对刚才的启停记录。',traffic:'传输中'},
+  'zh-TW': {host:'查看 home-lab 的 SSH 位址及其服務。', usersTitle:'多使用者切換', users:'在 home-lab 的鑰匙選單切換 demo 和 analyst，主機位址會顯示目前的 SSH 使用者。', service:'home-lab 上有 TigerVNC 與 JupyterLab。點選服務名稱可查看詳情。', forward:'從此電腦連到 JupyterLab，再啟動和停止轉送。觀察 18888 → 8888 的連線變化。',logTitle:'主機記錄',logs:'瀏覽 home-lab 的活動時間軸，依服務、轉送或狀態篩選最近的啟停記錄。',traffic:'傳輸中'},
+  en: {host:'Inspect the SSH address and services on home-lab.', usersTitle:'Switch users', users:'Use the key menu on home-lab to switch between demo and analyst. The SSH address shows the selected user.', service:'Explore TigerVNC and JupyterLab on home-lab. Select a service name for details.', forward:'Connect this computer to JupyterLab, then watch the forward from port 18888 to 8888 start, carry traffic and stop.',logTitle:'Host logs',logs:'Inspect the home-lab timeline. Filter by service, forward or status to find the start and stop events you just triggered.',traffic:'Transferring'},
+  ja: {host:'home-lab の SSH アドレスとサービスを確認します。', usersTitle:'ユーザー切り替え', users:'home-lab の鍵メニューで demo と analyst を切り替えると、SSH アドレスのユーザー名が変わります。', service:'home-lab の TigerVNC と JupyterLab は、名前を選ぶと詳細が開きます。', forward:'このコンピューターを JupyterLab に接続し、18888 → 8888 の転送開始、通信、停止を確認します。',logTitle:'ホストログ',logs:'home-lab の履歴をサービス、転送、状態で絞り込み、直前の開始・停止を確認できます。',traffic:'転送中'},
+  ko: {host:'home-lab의 SSH 주소와 서비스를 확인하세요.', usersTitle:'사용자 전환', users:'home-lab의 열쇠 메뉴에서 demo와 analyst를 전환하면 SSH 주소에 선택한 사용자가 표시됩니다.', service:'home-lab의 TigerVNC와 JupyterLab에서 서비스 이름을 눌러 세부 정보를 확인하세요.', forward:'이 컴퓨터를 JupyterLab에 연결하고 18888 → 8888 포워딩의 시작, 전송, 중지를 확인하세요.',logTitle:'호스트 로그',logs:'home-lab의 활동 기록에서 서비스, 포워딩 또는 상태별로 방금 발생한 시작 및 중지 이벤트를 찾아보세요.',traffic:'전송 중'},
+  de: {host:'Prüfe die SSH-Adresse und die Dienste von home-lab.', usersTitle:'Benutzer wechseln', users:'Wechsle im Schlüsselmenü von home-lab zwischen demo und analyst. Die SSH-Adresse zeigt den gewählten Benutzer.', service:'Auf home-lab laufen TigerVNC und JupyterLab. Wähle einen Dienstnamen für Details.', forward:'Verbinde diesen Computer mit JupyterLab und verfolge, wie die Weiterleitung von Port 18888 auf 8888 startet, Daten überträgt und stoppt.',logTitle:'Host-Protokoll',logs:'Filtere die Ereignisse von home-lab nach Dienst, Weiterleitung oder Status, um die letzten Starts und Stopps zu sehen.',traffic:'Datenverkehr'},
+  fr: {host:'Consultez l’adresse SSH et les services de home-lab.', usersTitle:'Changer de compte', users:'Dans le menu en forme de clé de home-lab, passez de demo à analyst. L’adresse SSH indique le compte sélectionné.', service:'Sur home-lab, sélectionnez TigerVNC ou JupyterLab pour afficher les détails du service.', forward:'Reliez cet ordinateur à JupyterLab et observez la redirection du port 18888 vers le port 8888 démarrer, transmettre des données, puis s’arrêter.',logTitle:'Journal de l’hôte',logs:'Consultez la chronologie de home-lab. Filtrez par service, redirection ou état pour retrouver les derniers démarrages et arrêts.',traffic:'Transfert en cours'},
+  ru: {host:'Посмотрите SSH-адрес и сервисы хоста home-lab.', usersTitle:'Смена пользователя', users:'Меню с ключом на home-lab позволяет переключаться между demo и analyst. Имя выбранного пользователя видно в SSH-адресе.', service:'Выберите TigerVNC или JupyterLab на home-lab, чтобы посмотреть сведения о сервисе.', forward:'Подключите этот компьютер к JupyterLab и проследите, как запускается перенаправление с порта 18888 на 8888, передаются данные и соединение останавливается.',logTitle:'Журнал хоста',logs:'Просмотрите события home-lab. Отфильтруйте их по сервису, перенаправлению или состоянию, чтобы найти недавние запуски и остановки.',traffic:'Передача данных'},
+}

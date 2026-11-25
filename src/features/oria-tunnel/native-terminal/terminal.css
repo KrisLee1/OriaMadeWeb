@@ -1,3 +1,5 @@
+@import "../walkthrough-pointer.css";
+
 /* OriaTunnel 7c24929, workspace-panel.css, shell-editor.css, globals.css and tunnel.css (GPL-3.0-only). */
 :where(.tunnel-terminal-ui) {
   .workspace-panel {
@@ -926,34 +928,17 @@
 .walkthrough-control { cursor: pointer; pointer-events: auto; }
 .walkthrough-control svg { width: 14px; height: 14px; }
 .walkthrough-control:focus-visible { outline: 2px solid var(--oria-color-primary); }
-.walkthrough-pointer {
-  position: absolute; z-index: 160; inset: 0 auto auto 0; pointer-events: none;
-  color: var(--oria-color-fg); line-height: 1;
-}
-.walkthrough-pointer > svg { fill: var(--oria-color-primary); stroke: var(--oria-color-bg); transform-origin: 1px 1px; }
-.walkthrough-pointer[data-pressed=true] > svg { transform: scale(.82); }
 .walkthrough-host .shell-caret-anchor { position: relative; }
 .walkthrough-host:not([data-playback=manual]) .shell-caret-anchor::after {
   content: ""; position: absolute; z-index: 2; left: 0; bottom: -.12em;
   width: 2px; height: 1.18em; background: var(--oria-color-fg);
 }
 .walkthrough-host[data-playback=playing] .shell-edit textarea { caret-color: transparent; }
-.walkthrough-pointer[data-text=true] > svg {
-  transform: translate(-50%, -50%); fill: none; stroke: var(--oria-color-primary);
-}
-.walkthrough-pointer[data-pressed=true]::after {
-  content: ""; position: absolute; left: -9px; top: -9px; width: 18px; height: 18px;
-  border: 2px solid var(--oria-color-primary); border-radius: 50%;
-}
 @keyframes terminal-demo-blink { 0%, 60%, 100% { opacity: 1; } 61%, 99% { opacity: 0; } }
-@keyframes terminal-demo-click { from { transform: scale(.55); opacity: .95; } to { transform: scale(1.45); opacity: 0; } }
 @media (prefers-reduced-motion: no-preference) {
   .walkthrough-host[data-playback=playing] .shell-caret-anchor::after {
     animation: terminal-demo-blink 1s step-end infinite;
   }
-  .walkthrough-pointer[data-pressed=true]::after { animation: terminal-demo-click 650ms ease-out both; }
-  .walkthrough-pointer { transition: transform 420ms ease-in-out; }
-  .walkthrough-pointer > svg { transition: transform 150ms ease; }
 }
 .walkthrough-host[data-scene=copy] [data-copy-example] .shell-block-more { opacity: 1; }
 .guide-copy-menu { width: max-content; min-width: 132px; padding: 4px; }

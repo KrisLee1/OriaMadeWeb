@@ -1,0 +1,19 @@
+.walkthrough-pointer {
+  position: absolute; z-index: 160; inset: 0 auto auto 0; pointer-events: none;
+  color: var(--oria-color-fg); line-height: 1;
+}
+.walkthrough-pointer > svg { fill: var(--oria-color-primary); stroke: var(--oria-color-bg); transform-origin: 1px 1px; }
+.walkthrough-pointer[data-pressed=true] > svg { transform: scale(.82); }
+.walkthrough-pointer[data-text=true] > svg {
+  transform: translate(-50%, -50%); fill: none; stroke: var(--oria-color-primary);
+}
+.walkthrough-pointer[data-pressed=true]::after {
+  content: ""; position: absolute; left: -9px; top: -9px; width: 18px; height: 18px;
+  border: 2px solid var(--oria-color-primary); border-radius: 50%;
+}
+@keyframes terminal-demo-click { from { transform: scale(.55); opacity: .95; } to { transform: scale(1.45); opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .walkthrough-pointer[data-pressed=true]::after { animation: terminal-demo-click 650ms ease-out both; }
+  .walkthrough-pointer { transition: transform 420ms ease-in-out; }
+  .walkthrough-pointer > svg { transition: transform 150ms ease; }
+}

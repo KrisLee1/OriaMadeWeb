@@ -1,0 +1,16 @@
+@import "./walkthrough-pointer.css";
+
+.website-cursor {
+  position: fixed;
+  z-index: 2147483647;
+  inset: 0 auto auto 0;
+  pointer-events: none;
+  transform-origin: 0 0;
+}
+.website-cursor .walkthrough-pointer { scale: var(--cursor-scale, 1); transform-origin: 0 0; }
+.website-cursor .walkthrough-pointer > svg { position: absolute; left: -3.5px; top: -3.5px; }
+.website-cursor[hidden] { display: none; }
+.react-flow__edge.website-wire-preparing { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .react-flow__edge[data-id="web"] { transition: opacity 320ms ease; }
+}

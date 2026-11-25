@@ -14,7 +14,7 @@ export async function generateMetadata({params}:{params:Promise<{locale:string}>
 const productTags = [
  ['Themes','Design tokens','Live editor'],
  ['Search','Bookmarks','AI assistant'],
- ['SSH tunnels','VNC','SFTP'],
+ ['SSH hosts','SFTP','Remote services'],
 ] as const
 export default async function Home({params}:{params:Promise<{locale:string}>}) {
  const {locale}=await params

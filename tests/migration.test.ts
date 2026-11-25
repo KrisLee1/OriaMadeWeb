@@ -108,18 +108,18 @@ test('Download selection handles architecture hints, reduced user agents and mob
 })
 
 test('All installer links match the configured release and download copy covers eight languages',()=>{
- assert.equal(tunnelRelease.version,'v0.5.0')
+ assert.equal(tunnelRelease.version,'v1.0.0')
  assert.equal(installers.length,4)
  assert.ok(Number.isFinite(Date.parse(tunnelRelease.publishedAt)))
  assert.equal(Object.keys(tunnelRelease.assets).length,6)
  for(const [file,asset] of Object.entries(tunnelRelease.assets)){
-  assert.equal(asset.url,`https://github.com/KrisLee1/OriaTunnel/releases/download/${tunnelRelease.version}/${file}`)
+  assert.equal(asset.url,`https://github.com/KrisLee1/OriaSSH/releases/download/${tunnelRelease.version}/${file}`)
   assert.ok(asset.size>8_000_000)
   assert.match(asset.sha256,/^[a-f0-9]{64}$/)
  }
  for(const installer of installers){
   const asset=installerAsset(installer)
-  assert.equal(asset.url,`https://github.com/KrisLee1/OriaTunnel/releases/download/${tunnelRelease.version}/${installer.file}`)
+  assert.equal(asset.url,`https://github.com/KrisLee1/OriaSSH/releases/download/${tunnelRelease.version}/${installer.file}`)
   assert.match(installer.file,/\.(dmg|exe)$/)
  }
  for(const locale of locales){
@@ -164,7 +164,7 @@ test('File demo queue controls preserve progress and cannot revive completed or 
 test('Browser titles and favicons follow the product across locales and nested pages',()=>{
  for(const locale of locales){
   assert.deepEqual(pageMetadata(locale,'/','Oria','').title,{absolute:'Oria'})
-  for(const [path,brand] of [['/oria-theme','OriaTheme'],['/oria-tab','OriaTab'],['/oria-tunnel','OriaTunnel']] as const){
+  for(const [path,brand] of [['/oria-theme','OriaTheme'],['/oria-tab','OriaTab'],['/oria-ssh','OriaSSH']] as const){
    const home=pageMetadata(locale,path,brand,'')
    assert.deepEqual(home.title,{absolute:brand})
    assert.ok(JSON.stringify(home.icons).includes(pageIdentity(path).icon))
@@ -172,7 +172,7 @@ test('Browser titles and favicons follow the product across locales and nested p
    assert.deepEqual(child.title,{absolute:`Details · ${brand}`})
    assert.deepEqual(child.icons,home.icons)
   }
-  assert.deepEqual(pageMetadata(locale,'/oria-tunnel/download',downloadCopy[locale].download,'').title,{absolute:`${downloadCopy[locale].download} · OriaTunnel`})
+  assert.deepEqual(pageMetadata(locale,'/oria-ssh/download',downloadCopy[locale].download,'').title,{absolute:`${downloadCopy[locale].download} · OriaSSH`})
  }
 })
 

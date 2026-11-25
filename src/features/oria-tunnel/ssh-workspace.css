@@ -1,0 +1,10 @@
+.ssh-preview-window { position: relative; overflow: hidden; background: var(--oria-color-bg); }
+.ssh-preview-window iframe {
+  position: absolute; top: 0; left: 0; display: block; border: 0;
+  width: calc(100% / var(--frame-scale)); height: calc(100% / var(--frame-scale));
+  transform: scale(var(--frame-scale)); transform-origin: top left;
+}
+
+@media (max-width:760px) {
+  .tunnel-spotlight .ssh-preview-window { height: clamp(230px,36svh,380px); aspect-ratio: auto; }
+}

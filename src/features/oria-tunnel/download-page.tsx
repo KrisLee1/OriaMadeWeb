@@ -11,15 +11,15 @@ export function TunnelDownloadPage({locale}: {locale: Locale}) {
   const c = downloadCopy[locale]
   const terminal = terminalUpdateCopy[locale]
   const guideUrl = locale === 'zh-CN'
-    ? 'https://github.com/KrisLee1/OriaTunnel#快速上手'
-    : `https://github.com/KrisLee1/OriaTunnel/blob/master/docs/readme/README.${locale}.md`
+    ? 'https://github.com/KrisLee1/OriaSSH#快速上手'
+    : `https://github.com/KrisLee1/OriaSSH/blob/master/docs/readme/README.${locale}.md`
 
   return <main className="tunnel-main tunnel-download-page">
     <Reveal as="header" immediate className="tunnel-download-heading">
       <div>
-        <p className="tunnel-release-version">{tunnelRelease.version} · macOS / Windows</p>
+        <p className="tunnel-release-version">OriaSSH {tunnelRelease.version} · macOS / Windows</p>
         <h1>{c.title}</h1>
-        <p className="tunnel-download-summary">{c.chooseNote}</p>
+        <p className="tunnel-download-summary">{c.upgradeNote}</p>
       </div>
       <TunnelDownloadButton locale={locale}/>
     </Reveal>
@@ -50,9 +50,9 @@ export function TunnelDownloadPage({locale}: {locale: Locale}) {
       <h2 id="release-title">{c.releaseNotes}</h2>
       <div>
         <a className="tunnel-card" href={tunnelRelease.releaseUrl}>{tunnelRelease.version} · {c.releaseNotes}<ArrowUpRight size={15}/></a>
-        <a className="tunnel-card" href="https://github.com/KrisLee1/OriaTunnel/releases">{c.previousReleases}<ArrowUpRight size={15}/></a>
+        <a className="tunnel-card" href="https://github.com/KrisLee1/OriaSSH/releases">{c.previousReleases}<ArrowUpRight size={15}/></a>
         <a className="tunnel-card" href={guideUrl}>{c.guide}<ArrowUpRight size={15}/></a>
-        <a className="tunnel-card" href={localizedPath(locale, '/oria-tunnel') + '#terminal'}>{terminalVersion} · {terminal.title}<ArrowUpRight size={15}/></a>
+        <a className="tunnel-card" href={localizedPath(locale, '/oria-ssh') + '#terminal'}>{terminalVersion} · {terminal.title}<ArrowUpRight size={15}/></a>
       </div>
     </Reveal>
   </main>

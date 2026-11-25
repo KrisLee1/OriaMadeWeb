@@ -4,7 +4,7 @@ import {sampleTime} from "./file-time-groups"
 export type DemoFile={name:string;created?:number;modified?:number;folder?:boolean;size:string;content?:string;children?:DemoFile[]}
 export const sampleFiles:DemoFile[]=[
  {name:'src',created:sampleTime(5),modified:sampleTime(0),folder:true,size:'—',children:[
-  {name:'app.ts',created:sampleTime(5),modified:sampleTime(0),size:'1.2 KB',content:'export const workspace = {\n  name: "OriaTunnel",\n  transport: "SSH",\n  environment: "demo"\n}\n'},
+  {name:'app.ts',created:sampleTime(5),modified:sampleTime(0),size:'1.2 KB',content:'export const workspace = {\n  name: "OriaSSH",\n  transport: "SSH",\n  environment: "demo"\n}\n'},
   {name:'styles.css',created:sampleTime(4),modified:sampleTime(1),size:'0.8 KB',content:':root {\n  color-scheme: light dark;\n  font-family: system-ui, sans-serif;\n}\n'},
  ]},
  {name:'assets',created:sampleTime(30),modified:sampleTime(1),folder:true,size:'—',children:[{name:'colors.json',created:sampleTime(30),modified:sampleTime(4),size:'0.3 KB',content:'{\n  "accent": "#4399ff",\n  "surface": "theme"\n}\n'}]},

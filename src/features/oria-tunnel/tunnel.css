@@ -179,7 +179,7 @@
   .tunnel-footer-credits { padding-top: 16px; }
 }
 @media(min-width:761px) {
- .tunnel-spotlight .tunnel-demo-window { height: clamp(280px, 52svh, 610px); aspect-ratio: auto; }
+ .tunnel-spotlight .tunnel-demo-window { height: var(--workspace-panel-height); aspect-ratio: auto; }
  .tunnel-spotlight .demo-native-surface { height: var(--workspace-height, 780px); }
  .tunnel-spotlight .demo-native-surface .demo-native-body { height: calc(var(--workspace-height, 780px) - 42px); }
 }

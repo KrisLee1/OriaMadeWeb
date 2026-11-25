@@ -35,7 +35,7 @@ test('Each story chapter lands in its own fully readable caption interval',()=>{
 
 test('All eight languages round-trip every deep route without nested prefixes',()=>{
  for(const locale of locales){
-  for(const path of ['/','/oria-theme/editor','/oria-theme/docs/api/core','/oria-tab/privacy','/oria-tunnel']){
+  for(const path of ['/','/oria-theme/editor','/oria-theme/docs/api/core','/oria-tab/privacy','/oria-ssh']){
    const translated=localizedPath(locale,path)
    const response=proxy(new NextRequest('https://oriamade.com'+translated+'?from=test'))
    if(locale!=='en')assert.equal(response.headers.get('x-middleware-rewrite'),null)

@@ -1,6 +1,7 @@
 // OriaTunnel features/terminal/terminal-targets.tsx, 7c24929 (GPL-3.0-only).
 import {DemoEmpty} from "../demo-empty";
-import { Monitor, Server, SquarePlusIcon, SquareTerminal } from "lucide-react";
+import {SampleHostIcon} from "../sample-host";
+import { Monitor, SquarePlusIcon, SquareTerminal } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import {
@@ -29,7 +30,7 @@ export function TerminalTargets({
     const content = (
       <>
         {host ? (
-          <Server size={16} aria-hidden="true" />
+          <SampleHostIcon name={host.name}/>
         ) : (
           <Monitor size={16} aria-hidden="true" />
         )}

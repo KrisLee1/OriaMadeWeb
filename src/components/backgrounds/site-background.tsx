@@ -23,7 +23,7 @@ const serverMotionSnapshot = () => true
 export function SiteBackground() {
  const path = stripLocale(usePathname())
  const [,product,...rest] = path.split('/')
- const variant: Background = product==='oria-theme'?'theme':product==='oria-tab'?'tab':product==='oria-tunnel'?'tunnel':'brand'
+ const variant: Background = product==='oria-theme'?'theme':product==='oria-tab'?'tab':product==='oria-ssh'?'tunnel':'brand'
  return <ProductBackground key={variant} variant={variant} reading={rest.length>0}/>
 }
 

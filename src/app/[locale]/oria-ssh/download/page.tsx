@@ -7,7 +7,7 @@ import '@/features/oria-tunnel/download.css'
 
 export async function generateMetadata({params}:{params:Promise<{locale:string}>}) {
  const {locale}=await params
- return isLocale(locale)?pageMetadata(locale,'/oria-tunnel/download',downloadCopy[locale].download,downloadCopy[locale].intro):{}
+ return isLocale(locale)?pageMetadata(locale,'/oria-ssh/download',downloadCopy[locale].download,downloadCopy[locale].intro):{}
 }
 export default async function Page({params}:{params:Promise<{locale:string}>}) {
  const {locale}=await params

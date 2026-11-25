@@ -100,3 +100,11 @@ VNC 预览参照同一提交的 `src/features/vnc/VncHeader.tsx`、`VncDesktop.t
 ## OriaTunnel v0.5.0 组合面板和文件工作区（2026-11-19）
 
 官网使用发布准备提交 90da190 的终端分组树、四边停靠判断和指针手势。分组标签、会话标题栏、分隔线、拖放预览和关闭确认沿用对应组件的结构、图标和主题变量。网站用稳定的 React portal 容纳各会话的示例编辑器，重排与拆分时保留草稿和输出。文件日期标题、传输指标、扫描提示、空状态和八语言控件取自同一修订。来源路径和摘要见 migration-sources.json。[上游源码](https://github.com/KrisLee1/OriaTunnel/tree/90da190374824fd7dd553702c5849923f85fd0f6) · [GPL-3.0-only](licenses/OriaTunnel-GPL-3.0.txt)
+
+## OriaSSH 1.0 连接图
+
+官网画布取自 [OriaSSH v1.0.0](https://github.com/KrisLee1/OriaSSH/tree/b6025a624d93cc13415416107a812871c5af5624)。`src/App.tsx`、`src/features/commands/preset-commands.tsx`、`src/features/tunnels/`、八语言资源、图标与桌面样式从固定提交提取。界面演示版本为 1.0，发布清单另取 GitHub Release。
+
+在已按对应锁文件安装依赖的源仓库旁执行 `node scripts/oria-ssh-demo/build.mjs /path/to/OriaSSH`。脚本在临时目录读取固定提交，打包原版 React Flow、Base UI、主机与服务卡、日志窗口和 SVG 连线动画。网站适配代码在同目录，负责导览定位、示例快照、内存偏好与其他演示章节的入口。生成文件位于 `public/products/oria-ssh/workspace/`；常规 Next.js 构建直接使用这些静态文件。沙盒采用独立来源，连接策略为 `connect-src 'none'`，表单仅触发内存操作。
+
+OriaSSH 适用 GPL-3.0-only。分发文件包括项目许可证、依赖许可清单、原图标出处及相应许可原文。画布沿用上游图标，网站终端与文件端点标签参照同一修订的 `terminal-targets.tsx`、`file-workspace.tsx` 和 `HostIcon`。

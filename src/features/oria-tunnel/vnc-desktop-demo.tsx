@@ -11,7 +11,7 @@ import {PanelWalkthrough} from './panel-walkthrough'
 import {getDemoCopy} from './demo-copy'
 import {FileWorkspaceDemo} from './file-demo'
 import {getFileDemoCopy} from './file-demo-copy'
-import {NativeTerminalIcon} from './native-icons'
+import {SquareTerminal} from 'lucide-react'
 import {TerminalDock} from './terminal-dock'
 import type {vncUpdateCopy} from './vnc-update-copy'
 import './vnc-desktop-demo.css'
@@ -121,7 +121,7 @@ export function VncDesktopDemo({locale, copy, scene}: {locale: Locale; scene: Vn
             </div>
             <div className="vnc-tools vnc-capsule">
               {!compact && <><Button ref={filesButton} variant="ghost" size="icon-sm" aria-label={files.title} title={files.title} aria-expanded={panel === 'files'} onClick={() => panel === 'files' ? closePanel() : openPanel('files')}><FolderSync/></Button>
-              <Button ref={terminalButton} variant="ghost" size="icon-sm" aria-label={labels.terminal} title={labels.terminal} aria-expanded={panel === 'terminal'} onClick={() => panel === 'terminal' ? closePanel() : openPanel('terminal')}><NativeTerminalIcon/></Button></>}
+              <Button ref={terminalButton} variant="ghost" size="icon-sm" aria-label={labels.terminal} title={labels.terminal} aria-expanded={panel === 'terminal'} onClick={() => panel === 'terminal' ? closePanel() : openPanel('terminal')}><SquareTerminal/></Button></>}
               <DropdownMenu>
                 <DropdownMenuTrigger ref={moreButton} aria-label={files.more} title={files.more} render={<Button variant="ghost" size="icon-sm"/>}><Ellipsis/></DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="vnc-options">
@@ -132,7 +132,7 @@ export function VncDesktopDemo({locale, copy, scene}: {locale: Locale; scene: Vn
                   <DropdownMenuCheckboxItem checked={hideCursor} onCheckedChange={setHideCursor}><MousePointer2Off/>{copy.hideLocalCursor}</DropdownMenuCheckboxItem>
                   <DropdownMenuSeparator/>
                   {compact && <><DropdownMenuItem onClick={() => openPanel('files')}><FolderSync/>{files.title}</DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => openPanel('terminal')}><NativeTerminalIcon/>{labels.terminal}</DropdownMenuItem><DropdownMenuSeparator/></>}
+                  <DropdownMenuItem onClick={() => openPanel('terminal')}><SquareTerminal/>{labels.terminal}</DropdownMenuItem><DropdownMenuSeparator/></>}
                   <DropdownMenuItem onClick={() => setSpecialKeys(true)}><Keyboard/>{copy.sendCtrlAltDel.split(/<\/?keys>/).map((part,index) => index === 1 ? <span key={index}>{part.split(/<\/?cap>/).map((key,i) => i % 2 ? <kbd key={i}>{key}</kbd> : key)}</span> : part)}</DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>

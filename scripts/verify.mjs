@@ -6,18 +6,27 @@ const fetchText=async path=>{const response=await fetch(new URL(path,origin),{re
 const sitemap=await fetchText('/sitemap.xml')
 const paths=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match=>new URL(match[1]).pathname)
 assert.ok(paths.includes('/')&&paths.includes('/zh-CN/oria-theme/editor'))
+for (const prefix of ['', '/en', ...paths.filter(path=>/^\/[^/]+\/oria-ssh$/.test(path)).map(path=>path.slice(0,-'/oria-ssh'.length))]) {
+ for (const suffix of ['', '/download']) {
+  const query='?from=legacy'
+  const response=await fetch(new URL(prefix+'/oria-tunnel'+suffix+query,origin),{redirect:'manual'})
+  assert.equal(response.status,308)
+  const destination=new URL(response.headers.get('location'),origin)
+  assert.equal(destination.pathname+destination.search,prefix+'/oria-ssh'+suffix+query)
+ }
+}
 const assets=new Set(),links=new Set()
 assets.add('/favicon.ico')
 for(const path of paths){
  const html=await fetchText(path)
  assert.match(html,/<h1[\s>]/,`${path}: missing heading`)
- const brand=path.includes('/oria-theme')?'OriaTheme':path.includes('/oria-tab')?'OriaTab':path.includes('/oria-tunnel')?'OriaTunnel':'Oria'
- const icon=brand==='OriaTheme'?'/products/oria-theme/icons/color-swatch-fan.svg':brand==='OriaTab'?'/products/oria-tab/assets/logo.svg':brand==='OriaTunnel'?'/products/oria-tunnel/logo.svg':'/favicon.svg'
+ const brand=path.includes('/oria-theme')?'OriaTheme':path.includes('/oria-tab')?'OriaTab':path.includes('/oria-ssh')?'OriaSSH':'Oria'
+ const icon=brand==='OriaTheme'?'/products/oria-theme/icons/color-swatch-fan.svg':brand==='OriaTab'?'/products/oria-tab/assets/logo.svg':brand==='OriaSSH'?'/products/oria-tunnel/logo.svg':'/favicon.svg'
  const title=html.match(/<title>(.*?)<\/title>/)?.[1]
  assert.ok(title===brand||title?.endsWith(` · ${brand}`),`${path}: inconsistent browser title ${title}`)
- assert.ok(!title?.endsWith('Theme · Oria')&&!title?.endsWith('Tab · Oria')&&!title?.endsWith('Tunnel · Oria'),`${path}: duplicate parent brand`)
+ assert.ok(!title?.endsWith('Theme · Oria')&&!title?.endsWith('Tab · Oria')&&!title?.endsWith('SSH · Oria'),`${path}: duplicate parent brand`)
  assert.ok(html.includes(`rel="icon" href="${icon}"`),`${path}: wrong favicon`)
- if(/\/oria-(theme|tab|tunnel)/.test(path)){
+ if(/\/oria-(theme|tab|ssh)/.test(path)){
   assert.ok(!html.includes('class="oria-header"'),`${path}: duplicated global header`)
   assert.match(html,/<footer class="product-footer /,`${path}: missing related products footer`)
   assert.ok(!html.includes('class="family-trigger"'),`${path}: removed header collection button returned`)

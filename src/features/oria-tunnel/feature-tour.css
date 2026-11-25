@@ -249,7 +249,7 @@
   .tunnel-tour .tunnel-tour-cards,.tunnel-tour[data-strip] .tunnel-tour-cards { padding-block: 0; }
   .tunnel-tour-cards:has(> :last-child:nth-child(odd)) > :first-child { grid-column: 1 / -1; }
   .tunnel-tour-card[aria-pressed=true] { transform: none; }
-  .tunnel-spotlight { --workspace-panel-height: clamp(280px,52svh,610px); }
+  .tunnel-spotlight { --workspace-panel-height: clamp(390px,64svh,700px); }
   .tunnel-spotlight .tunnel-demo-window, .tunnel-spotlight .tunnel-tour[data-strip] .tunnel-tour-cards { height: var(--workspace-panel-height); }
   .tunnel-spotlight .tunnel-tour[data-strip] .tunnel-tour-cards { align-self: start; }
 }

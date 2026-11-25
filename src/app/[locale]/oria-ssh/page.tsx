@@ -11,7 +11,7 @@ import '@/features/oria-tunnel/native-terminal/terminal.css'
 
 export async function generateMetadata({params}:{params:Promise<{locale:string}>}) {
   const {locale}=await params
-  return isLocale(locale)?pageMetadata(locale,'/oria-tunnel','OriaTunnel',tunnelContent[locale].metadata):{}
+  return isLocale(locale)?pageMetadata(locale,'/oria-ssh','OriaSSH',tunnelContent[locale].metadata):{}
 }
 
 export default async function Page({params}:{params:Promise<{locale:string}>}) {

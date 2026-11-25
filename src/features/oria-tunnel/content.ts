@@ -2,7 +2,7 @@ import {locales} from '@/i18n/config'
 import {localize} from '@/i18n/localize'
 const sourceContent = {
   en: {
-    metadata: 'Manage SSH tunnels, work in local and remote terminals, transfer files over SFTP and open VNC desktops on Windows or macOS.',
+    metadata: 'Run commands in the terminal, transfer files over SFTP, and access remote desktops with VNC. Use the connection map to manage services and port forwarding on each host.',
     nav: [
       {id: 'workspace', label: 'Connection map'},
       {id: 'terminal', label: 'Terminal'},
@@ -10,7 +10,7 @@ const sourceContent = {
       {id: 'vnc', label: 'VNC'},
     ],
     hero: {
-      title: 'A workspace for SSH tunnels',
+      title: 'Your SSH workspace',
       map: 'Connection map',
       demo: 'Interactive workspace',
     },
@@ -25,7 +25,7 @@ const sourceContent = {
     },
   },
   'zh-CN': {
-    metadata: '在 Windows 或 macOS 上管理 SSH 隧道，切换本地与远程终端，通过 SFTP 传输文件或打开 VNC 桌面。',
+    metadata: '在终端执行命令，用 SFTP 收发文件，通过 VNC 访问远程桌面。打开连接图，管理每台主机上的服务和端口转发。',
     nav: [
       {id: 'workspace', label: '连接图'},
       {id: 'terminal', label: '智能终端'},
@@ -33,7 +33,7 @@ const sourceContent = {
       {id: 'vnc', label: 'VNC'},
     ],
     hero: {
-      title: 'SSH 隧道\n工作区',
+      title: '你的 SSH 工作台',
       map: '连接图',
       demo: '交互工作区',
     },

@@ -1,4 +1,4 @@
-import {ArrowLeft, ArrowRight, Check, ChevronRight, Clipboard, CalendarDays, Code2, Database, FileKey, FileText, Fingerprint, Folder, MousePointer2, KeyRound, Laptop, LockKeyhole, Monitor, Network, Server, SquareTerminal} from 'lucide-react'
+import {ArrowLeft, ArrowRight, Check, ChevronRight, Clipboard, CalendarDays, Code2, Database, FileKey, FileText, Fingerprint, Folder, MousePointer2, KeyRound, Laptop, LockKeyhole, Monitor, Network, Server, SquareTerminal, UsersRound} from 'lucide-react'
 
 function Keys({keys}: {keys: string[]}) {
   return <span className="art-keys">{keys.map(key => <kbd key={key}>{key}</kbd>)}</span>
@@ -11,7 +11,8 @@ function Panes({stack = false}: {stack?: boolean}) {
 function Illustration({scene}: {scene: string}) {
   switch (scene) {
     case 'map': case 'trust': return <><Laptop/><i className="art-route"/>{scene === 'trust' ? <Fingerprint/> : <Network/>}<i className="art-route"/><Server/></>
-    case 'forwards': return <><code>:5900</code><ArrowRight/><code>VNC</code></>
+    case 'forwards': return <><code>:18888</code><ArrowRight/><code>:8888</code></>
+    case 'users': return <><UsersRound/><i className="art-route"/><KeyRound/></>
     case 'services': return <><Server/><i className="art-route"/><Database/></>
     case 'hosts': return <><Server/><code>home-lab</code></>
     case 'logs': return <><span className="art-lines"><i/><i/><i/></span><Check/></>
