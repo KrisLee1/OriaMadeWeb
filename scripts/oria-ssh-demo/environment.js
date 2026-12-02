@@ -12,3 +12,18 @@ for (const key of ['localStorage', 'sessionStorage']) {
 }
 localStorage.setItem('oria-tunnel.initial-preferences.v1','completed')
 localStorage.setItem('oria-tunnel-language', new URLSearchParams(location.search).get('lang') || 'en')
+
+// Desktop popovers restore focus when closed. An autoplaying, opaque-origin frame
+// must leave keyboard focus on the website until the visitor enters the frame.
+const focusElement = HTMLElement.prototype.focus
+HTMLElement.prototype.focus = function (options) {
+  if (document.hasFocus() || navigator.userActivation?.hasBeenActive) focusElement.call(this, options)
+}
+
+// Keep the original viewer's clipboard shortcuts inside its opaque demo window.
+if (new URLSearchParams(location.search).has('story')) {
+  let clipboard=''
+  Object.defineProperty(navigator,'clipboard',{value:{
+    readText:async()=>clipboard, writeText:async value=>{clipboard=String(value)},
+  }})
+}

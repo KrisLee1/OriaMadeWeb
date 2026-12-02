@@ -258,8 +258,12 @@ export function CommandEditor({
   visible,
   cwd,
   initialLine = "",
+  agentDraft, observing = false, clearDraft,
 }: {
   initialLine?: string;
+  agentDraft?: string;
+  observing?: boolean;
+  clearDraft?: () => void;
   query: ShellQuery;
   history: string[];
   submit: (command: string) => void;
@@ -477,7 +481,10 @@ export function CommandEditor({
         </div>
         <textarea
           ref={inputRef}
-          aria-label={t("input")}
+          aria-label={agentDraft ?? t("input")}
+          aria-keyshortcuts={agentDraft ? "Enter Escape" : undefined}
+          data-agent-draft={agentDraft ? "" : undefined}
+          readOnly={observing}
           aria-autocomplete="list"
           aria-controls={mode && candidates.length ? listId : undefined}
           aria-activedescendant={
@@ -508,7 +515,7 @@ export function CommandEditor({
             if (mode === "history") setMode(null);
           }}
           onKeyDown={(e) => {
-            if (composing || e.nativeEvent.isComposing) return;
+            if (observing || composing || e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229) return;
             if (e.metaKey || e.ctrlKey || e.altKey) return;
             switch (e.key) {
               case "Tab":
@@ -583,6 +590,10 @@ export function CommandEditor({
                   setDismissed(true);
                   if (mode === "history") apply(original.current);
                   setMode(null);
+                } else if (agentDraft) {
+                  e.preventDefault();
+                  apply({line:"",cursor:0});
+                  clearDraft?.();
                 }
                 break;
               case "Enter":

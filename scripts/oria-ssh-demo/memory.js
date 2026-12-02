@@ -1,10 +1,16 @@
 // Only fixture operations exist here. There is no native transport, network or persistent data.
+import {terminalStory,terminalCommand,terminalStep} from './agent-terminal'
+import {fillServiceTemplate,builtinServiceTemplates} from '@/features/commands/service-template-catalog'
+import {fileCommand,fileStep,fileStory} from './agent-files'
+import {viewerOpen,vncCommand} from './vnc-fixture'
+import {agentCommand,agentStep} from './agent-fixture'
 import {emptyHost, emptyRule} from '@/features/tunnels/rule-model'
 import {primaryLogin, resolvedLogin} from '@/features/hosts/login-identities'
-import {newService} from '@/features/commands/command-model'
+import {directServiceTemplate} from '@/features/commands/direct-service-templates'
+import {newAction,newService} from '@/features/commands/command-model'
 
 export const isTauri = () => true
-export const getCurrentWindow = () => ({label:'main'})
+export const getCurrentWindow = () => ({label:viewerOpen()?'vnc-demo':'main'})
 export const getCurrentWebview = () => ({onDragDropEvent:async()=>()=>{}})
 export class Channel {}
 const events = new EventTarget()
@@ -39,6 +45,13 @@ const state = {
   closeToTray:false,autoSyncHosts:false,agentSupported:false,autostart:false,autostartSupported:false,
   hostUndoCount:0,forwardUndoCount:0,passwordStorageSupported:false,
 }
+const initialStory=new URLSearchParams(location.search).get('story')
+const webhook=state.rules.find(r=>r.id==='webhook')
+if(initialStory==='ports')state.rules=state.rules.filter(r=>r!==webhook)
+const statusAction={...newAction('status','status'),id:'status',command:'jupyter server list'}
+state.services[1].executionEnabled=true
+state.services[1].actions=[{...newAction('start','start'),id:'start',command:initialStory==='deploy'?'jupyter lab --notebook-dir=/srv/demo/notebooks':'jupyter lab'},statusAction]
+if(initialStory==='templates')state.services=state.services.filter(s=>s.id!=='web')
 const analyst = {id:'lab-analyst',label:'',user:'analyst',authMethod:'auto',identityFiles:[]}
 state.hosts[0].logins = [analyst]
 state.hosts[0].credentialIds = [analyst.id]
@@ -92,16 +105,77 @@ export function demoSignal(mode) {
   run('web',mode)
   publish()
 }
+let panelShown=false
+let observations=[]
+export function applyAgentStep(story, step) {
+  const effect=step?.effect
+  if(story==='vnc' && !state.rules.some(r=>r.id==='edge-vnc')){
+    state.rules.push(rule('edge-vnc','TigerVNC','L',15901,5900,'#a58adf','vnc','edge'))
+    state.services.push({...service('edge-desktop','TigerVNC',5900,'#a58adf','vnc','monitor',['edge-vnc']),hostIds:['edge']})
+    run('edge-vnc','listening');publish()
+  }
+  if(terminalStory){
+    terminalStep(effect,emit)
+    if(!panelShown){panelShown=true;void emit('tunnel://open-terminal',null)}
+  }
+  if(effect==='serviceStatus'||effect==='serviceStart'){
+    const time=Date.now(),fact={value:'running',checkedAt:time,validUntil:time+60000,sourceRunId:'cmd-demo',expired:false}
+    observations=[{serviceId:'web',serviceRevision:'1',hostId:'lab',loginId:'primary:lab',hostIdentity:'demo@lab.example.com:22',revision:state.revision,status:fact,health:{...fact,value:'unknown'}}]
+    void emit('service://observations',observations)
+  }
+  if(fileStory){
+    fileStep(effect,emit)
+    const show=story==='delete'?effect==='deleted':story==='deploy'?(!effect||effect==='upload'):true
+    if(show && !panelShown){
+      panelShown=true
+      window.dispatchEvent(new CustomEvent('website-show-files',{detail:story==='relay'?'edge':'lab'}))
+    }
+  }
+  if(effect==='listen'||effect==='open') demoSignal(effect==='listen'?'listening':'traffic')
+  if(effect==='createReverse' && !state.rules.some(r=>r.id==='webhook')){state.rules.push(webhook);publish()}
+  if(effect==='reverse'||effect==='stopReverse'){run('webhook',effect==='reverse'?'listening':'stopped');publish()}
+  if(effect==='addHost'&&!state.hosts.some(h=>h.id==='staging')){
+    state.hosts.push(host('staging','staging','stage.example.com','cloud','#bd7847'))
+    state.addedHostIds.push('staging')
+    publish()
+  }
+  if(effect==='template'){
+    const preset=builtinServiceTemplates.find(t=>t.id==='jupyter')
+    if(preset && !state.services.some(s=>s.id==='web')){
+      const draft=service('web','JupyterLab',8888,'#e8b45f','http','notebook',[])
+      state.services.push({...fillServiceTemplate(draft,directServiceTemplate(preset)),executionEnabled:true})
+    }
+    publish()
+  }
+  if(effect==='stopProxy'){run('proxy','stopped');publish()}
+  if(effect==='login'||effect==='style') {
+    const host=state.hosts.find(item=>item.id===(effect==='login'?'lab':'edge'))
+    if(host){
+      if(effect==='login')host.defaultLoginId='lab-analyst'
+      else {host.name='staging';host.appearance={...host.appearance,color:'#bd7847'}}
+      publish()
+    }
+  }
+  agentStep(story,step,emit)
+  window.dispatchEvent(new CustomEvent('website-agent-view',{detail:{effect,story}}))
+}
 function save(collection, item) {
   const next = {...item,id:item.id||crypto.randomUUID()}
   state[collection] = [...state[collection].filter(old=>old.id!==next.id),next]
   return next
 }
-const update = {currentVersion:'1.0',revision:1,phase:'idle',unavailable:'development',release:null,canInstall:false,canDownload:false,autoCheck:false}
+const update = {currentVersion:'2.0.0',revision:1,phase:'idle',unavailable:'development',release:null,canInstall:false,canDownload:false,autoCheck:false}
 export async function invoke(command,args={}) {
+  if(command==='service_observations')return structuredClone(observations)
+  if(terminalStory && (command.includes('terminal') || command==='set_active_terminal_panes'))return terminalCommand(command,args,emit)
+  if(command.startsWith('vnc_'))return vncCommand(command,args,snapshot())
+  if(fileStory && command.startsWith('file_') && !args.request?.browseOnly && !args.session?.startsWith?.('folder-picker:'))return fileCommand(command,args,emit)
+  if (command.startsWith('agent_') || command.startsWith('file_')) {
+    return agentCommand(command, args, emit)
+  }
   switch(command) {
     case 'snapshot': case 'refresh_hosts': return snapshot()
-    case 'service_observations': case 'command_runs': case 'terminal_sessions': case 'update_install_context': case 'saved_commands': return []
+    case 'command_runs': case 'terminal_sessions': case 'update_install_context': case 'saved_commands': return []
     case 'update_snapshot': case 'check_update': return update
     case 'password_status': return args.ids.map(id=>({id,supported:false,saved:false,error:null}))
     case 'login_credential_password_status': return {supported:false,saved:false,error:null}

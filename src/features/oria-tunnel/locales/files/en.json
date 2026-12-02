@@ -120,5 +120,10 @@
   "discoveredSize": "Size found",
   "scanningPath": "Scanning",
   "elapsed": "Elapsed",
-  "clearFilters": "Clear filters"
+  "clearFilters": "Clear filters",
+  "delete": "Delete",
+  "permanentDelete": "Permanently delete this remote item and its contents? This cannot be undone.",
+  "deleting": "Deleting",
+  "deleteProgress": "Deleted {{deleted}} · Found {{discovered}}",
+  "deleteStopping": "Stopping deletion…"
 }

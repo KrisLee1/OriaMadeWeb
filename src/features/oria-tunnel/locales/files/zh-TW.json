@@ -120,5 +120,10 @@
   "discoveredSize": "已發現大小",
   "scanningPath": "正在掃描",
   "elapsed": "已用時間",
-  "clearFilters": "清除篩選"
+  "clearFilters": "清除篩選",
+  "delete": "刪除",
+  "permanentDelete": "永久刪除此遠端項目及其內容？此操作無法復原。",
+  "deleting": "刪除中",
+  "deleteProgress": "已刪除 {{deleted}} 項，已找到 {{discovered}} 項",
+  "deleteStopping": "正在停止刪除…"
 }

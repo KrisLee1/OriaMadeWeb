@@ -8,7 +8,7 @@ import { createRequire } from 'node:module'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const source = resolve(process.argv[2] || '../OriaSSH')
-const revision = 'b6025a624d93cc13415416107a812871c5af5624'
+const revision = '22d7fc20f4f74b5f09820955b819f51781cb6261'
 const destination = resolve(here, '../../public/products/oria-ssh/workspace')
 const stage = mkdtempSync(join(tmpdir(), 'oriassh-canvas-'))
 const require = createRequire(join(source, 'package.json'))
@@ -19,7 +19,8 @@ try {
   const archive = execFileSync('git', ['-C', source, 'archive', revision, 'src', 'package.json', 'LICENSE', 'docs/licenses', 'src-tauri/icons/runtime-icon-light.png', 'src-tauri/icons/runtime-icon-dark.png'], {maxBuffer: 64 * 1024 * 1024})
   execFileSync('tar', ['-xf', '-', '-C', stage], {input: archive})
   symlinkSync(join(source, 'node_modules'), join(stage, 'node_modules'))
-  for (const file of ['canvas.jsx', 'guide.jsx', 'guide.css', 'environment.js', 'memory.js', 'panels.jsx']) cpSync(join(here, file), join(stage, file))
+  for (const file of ['canvas.jsx', 'guide.jsx', 'guide.css', 'environment.js', 'memory.js', 'agent-fixture.js', 'agent-files.js', 'agent-terminal.js', 'vnc-fixture.js', 'panels.jsx']) cpSync(join(here, file), join(stage, file))
+  for (const name of ['dunes','coast']) cpSync(resolve(here,'../../public/products/oria-tab/assets/wallpapers',name+'.svg'), join(stage,name+'.svg'))
   cpSync(resolve(here, '../../src/features/oria-tunnel/walkthrough-pointer.css'), join(stage, 'walkthrough-pointer.css'))
   // Limit Tailwind discovery to the original application, independent of the website cwd.
   const styles = join(stage, 'src/styles/globals.css')
@@ -38,7 +39,18 @@ try {
   const provider = '<ReactFlowProvider>'
   if (!appSource.includes(provider)) throw new Error('Desktop canvas entry changed')
   writeFileSync(app, 'import { WebsiteGuide } from "../guide";\n' +
-    appSource.replace(provider, provider + '<WebsiteGuide setLogHost={setLogHost} />'))
+    appSource.replace(provider, provider + '<WebsiteGuide setLogHost={setLogHost} setSettings={setSettings} />'))
+  // Refresh the already-open native directory view after an isolated CLI mutation.
+  const filePanel = join(stage,'src/features/files/file-workspace.tsx')
+  const fileSource = readFileSync(filePanel,'utf8')
+  const refreshAnchor = '  const current = snapshot.sessions.find'
+  if (!fileSource.includes(refreshAnchor)) throw new Error('Desktop file session lifecycle changed')
+  writeFileSync(filePanel,fileSource.replace(refreshAnchor,`  useEffect(() => {
+    const refreshDirectory = () => setRefresh(n => n + 1);
+    window.addEventListener("website-directory-changed",refreshDirectory);
+    return () => window.removeEventListener("website-directory-changed",refreshDirectory);
+  }, []);
+` + refreshAnchor))
   const endpoint = join(stage, 'src/features/tunnels/endpoint-card.tsx')
   const endpointSource = readFileSync(endpoint, 'utf8')
   const cleanup = '  useEffect(() => cancelTimers, [cancelTimers]);'
@@ -62,7 +74,11 @@ try {
   await build({
     define:{'process.env.NODE_ENV':JSON.stringify('production')}, configFile: false, root: stage, publicDir: false, logLevel: 'warn',
     plugins: [react(), tailwind()],
+    // Escape multiline template strings so PTY protocol whitespace survives text tooling.
+    esbuild:{supported:{'template-literal':false}},
     resolve: {alias: [
+      {find:'website-native-terminal', replacement:join(stage,'src/features/terminal/terminal-workspace.tsx')},
+      {find: 'website-native-files', replacement:join(stage,'src/features/files/file-workspace.tsx')},
       {find: /^@tauri-apps\/api\/(core|event|window|webview)$/, replacement: join(stage, 'memory.js')},
       {find: /^(?:.*\/)?(?:terminal-workspace|file-workspace)$/, replacement: join(stage, 'panels.jsx')},
       {find: '@', replacement: join(stage, 'src')},

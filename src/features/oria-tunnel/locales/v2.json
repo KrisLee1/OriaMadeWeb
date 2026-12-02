@@ -1,0 +1,1010 @@
+{
+  "zh-CN": {
+    "activity": "Agent 活动",
+    "project": "核对项目授权",
+    "shared": "打开共享终端",
+    "vnc": "远程桌面",
+    "closeTab": "关闭 {{title}} 标签",
+    "takeover": "停止{{name}}使用",
+    "draft": "Agent 待执行命令",
+    "delegate": "交给 {{name}}",
+    "headline": "用 Agent 配置和操作 SSH 工作区",
+    "intro": "告诉本机的 Agent 要连哪台主机、配置什么服务和转发，或想用什么配色。连上后，它还能在同一个终端排错，在授权目录里改代码、跑测试。",
+    "projectGroup": "项目",
+    "sample": "演示使用示例主机和命令结果。",
+    "waiting": "等待确认",
+    "rejected": "已拒绝",
+    "stories": {
+      "notebook": "在我的电脑上打开 home-lab 的 JupyterLab。",
+      "hosts": "切换默认 SSH 凭证",
+      "canvas": "整理画布上的主机",
+      "config": "配置管理",
+      "service": "执行服务命令",
+      "proxy": "打开代理浏览器",
+      "shared": "刚才的 cd 命令为什么失败？",
+      "directory": "执行终端命令",
+      "multiline": "预填终端命令",
+      "project": "帮我更新远端项目的 package.json，然后构建并测试。",
+      "exec": "查询",
+      "files": "查看远程配置文件",
+      "folders": "新建文件夹",
+      "delete": "删除项目文件",
+      "transfer": "把项目目录上传到服务器",
+      "relay": "把构建产物从 home-lab 传到 edge-node",
+      "theme": "做一个叫 Harbor 的深色主题，用海蓝色背景和青色强调色。",
+      "vnc": "打开服务 · VNC",
+      "access": "Agent 访问",
+      "templates": "给 home-lab 的 JupyterLab 配好启动、停止和状态检查。",
+      "ports": "让 edge-node 通过 18080 端口访问本机的 8080 服务。",
+      "onboarding": "把 SSH 配置里的 staging 加进来，用 demo 账户检查连接。",
+      "deploy": "把本机的分析笔记本放到 home-lab，再启动 JupyterLab。"
+    },
+    "all": "全部演示",
+    "commands": "查看 CLI 命令",
+    "review": "请在 OriaSSH 窗口核对请求。",
+    "featured": {
+      "shared": {
+        "title": "终端排错",
+        "stages": [
+          "找到我正在用的 SSH 会话",
+          "读取失败命令和终端输出",
+          "把修正命令填回同一个终端"
+        ],
+        "outcome": "目录名是 logs。上一条命令少了 s，我已把 cd logs 填进共享终端，等你确认。"
+      },
+      "project": {
+        "title": "远程开发",
+        "stages": [
+          "授权项目目录和可执行的操作",
+          "核对文件变化，确认覆盖",
+          "构建项目并运行测试"
+        ],
+        "outcome": "已在授权的项目目录内完成构建和测试。"
+      },
+      "deploy": {
+        "title": "部署服务",
+        "stages": [
+          "上传 notebooks 目录，等待传输完成",
+          "启动目标主机的服务",
+          "检查 JupyterLab 的运行状态"
+        ],
+        "outcome": "笔记本已上传到 /srv/demo/notebooks，JupyterLab 正在运行。"
+      },
+      "notebook": {
+        "title": "访问内网服务",
+        "stages": [
+          "找到服务器上的 JupyterLab",
+          "建立并检查 SSH 端口转发",
+          "通过本机地址打开服务"
+        ],
+        "outcome": "JupyterLab 已可通过本机的 18888 端口访问。"
+      },
+      "onboarding": {
+        "title": "配置主机",
+        "stages": [
+          "导入 staging 主机",
+          "在 OriaSSH 中选择主机和账户，确认授权",
+          "测试 SSH 连接"
+        ],
+        "outcome": "staging 已加入工作区，demo 账户通过连接测试。"
+      },
+      "templates": {
+        "title": "配置服务",
+        "stages": [
+          "查看 JupyterLab 服务模板",
+          "生成服务配置，预览端口和命令",
+          "应用服务命令配置"
+        ],
+        "outcome": "JupyterLab 现在有了启动、停止和状态检查命令。"
+      },
+      "ports": {
+        "title": "配置转发",
+        "stages": [
+          "预览远端监听端口和本机目标地址",
+          "创建 Webhook 反向转发规则",
+          "启动转发，检查监听，再停止示例"
+        ],
+        "outcome": "规则已保存在连接图中，可以再次启动。"
+      },
+      "theme": {
+        "title": "创建个性化主题",
+        "stages": [
+          "读取主题模板和强调色设置",
+          "用选好的配色创建 Harbor",
+          "把新主题应用到工作区"
+        ],
+        "outcome": "工作区已切换到 Harbor。"
+      }
+    },
+    "watch": "看 Agent 演示",
+    "setup": "配置 OriaSSH",
+    "work": "在服务器上工作",
+    "heroTitle": "让本机 Agent 接手 SSH 工作",
+    "heroIntro": "在一张连接图上管理主机、服务和转发。OriaSSH 2.0 新增 Agent CLI，让 Codex 沿用你的 SSH 会话排错、开发和部署。远端无需安装 Agent。",
+    "explore": "体验 Agent CLI",
+    "heroAlt": "连接图与 Codex 正在协作的 SSH 终端",
+    "details": "详情"
+  },
+  "zh-TW": {
+    "activity": "Agent 活動",
+    "project": "核對專案授權",
+    "shared": "開啟共享終端機",
+    "vnc": "遠端桌面",
+    "closeTab": "關閉 {{title}} 分頁",
+    "takeover": "停止{{name}}使用",
+    "draft": "Agent 待執行指令",
+    "delegate": "交給 {{name}}",
+    "headline": "用 Agent 設定和操作 SSH 工作區",
+    "intro": "告訴本機 Agent 要連哪台主機、設定哪些服務與轉發，或想用什麼配色。連線後，它能在同一個終端機排錯，在授權目錄修改程式碼、執行測試。",
+    "projectGroup": "專案",
+    "sample": "示範使用範例主機與指令結果。",
+    "waiting": "等待確認",
+    "rejected": "已拒絕",
+    "stories": {
+      "notebook": "在我的電腦上開啟 home-lab 的 JupyterLab。",
+      "hosts": "切換預設 SSH 憑證",
+      "canvas": "排列畫布上的主機",
+      "config": "設定管理",
+      "service": "執行服務指令",
+      "proxy": "開啟代理瀏覽器",
+      "shared": "剛才的 cd 指令為什麼失敗？",
+      "directory": "執行終端指令",
+      "multiline": "預填終端指令",
+      "project": "更新遠端專案的 package.json，接著建置並測試。",
+      "exec": "查詢",
+      "files": "檢視遠端設定檔",
+      "folders": "新增資料夾",
+      "delete": "刪除專案檔案",
+      "transfer": "將專案目錄上傳到伺服器",
+      "relay": "把建置產物從 home-lab 傳到 edge-node",
+      "theme": "建立 Harbor 深色主題，使用海藍背景和青色強調色。",
+      "vnc": "開啟服務 · VNC",
+      "access": "Agent 存取",
+      "templates": "為 home-lab 的 JupyterLab 設定啟動、停止及狀態檢查。",
+      "ports": "讓 edge-node 的 18080 連到本機的 8080 服務。",
+      "onboarding": "加入 SSH 設定裡的 staging，使用 demo 帳號測試連線。",
+      "deploy": "將本機的分析筆記本放到 home-lab，再啟動 JupyterLab。"
+    },
+    "all": "所有示範",
+    "commands": "查看 CLI 指令",
+    "review": "請在 OriaSSH 視窗確認請求。",
+    "featured": {
+      "shared": {
+        "title": "終端除錯",
+        "stages": [
+          "找到我正在使用的 SSH 工作階段",
+          "讀取失敗的指令與輸出",
+          "在同一個終端填入修正指令"
+        ],
+        "outcome": "目錄名稱是 logs。上一個指令少了 s，我已在共用終端填入 cd logs，等你確認。"
+      },
+      "project": {
+        "title": "遠端開發",
+        "stages": [
+          "授權專案目錄與操作",
+          "核對檔案變更並確認覆寫",
+          "建置專案並執行測試"
+        ],
+        "outcome": "已在授權目錄內完成建置與測試。"
+      },
+      "deploy": {
+        "title": "部署服務",
+        "stages": [
+          "上傳 notebooks 目錄並等待傳輸完成",
+          "啟動目標主機上的服務",
+          "檢查 JupyterLab 的執行狀態"
+        ],
+        "outcome": "筆記本已上傳至 /srv/demo/notebooks，JupyterLab 正在執行。"
+      },
+      "notebook": {
+        "title": "存取內網服務",
+        "stages": [
+          "找到伺服器上的 JupyterLab",
+          "建立並檢查 SSH 連接埠轉發",
+          "透過本機位址開啟服務"
+        ],
+        "outcome": "現在可透過本機連接埠 18888 存取 JupyterLab。"
+      },
+      "onboarding": {
+        "title": "設定主機",
+        "stages": [
+          "匯入 staging 主機",
+          "選擇主機和帳號並確認授權",
+          "測試 SSH 連線"
+        ],
+        "outcome": "staging 已加入工作區，demo 帳號通過連線測試。"
+      },
+      "templates": {
+        "title": "設定服務",
+        "stages": [
+          "查看 JupyterLab 服務範本",
+          "產生服務設定，預覽連接埠和指令",
+          "套用服務指令"
+        ],
+        "outcome": "JupyterLab 現在有啟動、停止及狀態指令。"
+      },
+      "ports": {
+        "title": "設定轉發",
+        "stages": [
+          "預覽監聽埠和目標位址",
+          "建立 Webhook 反向轉發規則",
+          "啟動並檢查監聽，再停止示範"
+        ],
+        "outcome": "規則已存在連線圖，可再次啟動。"
+      },
+      "theme": {
+        "title": "自訂佈景主題",
+        "stages": [
+          "讀取範本和強調色設定",
+          "使用選定配色建立 Harbor",
+          "套用到工作區"
+        ],
+        "outcome": "工作區已切換至 Harbor。"
+      }
+    },
+    "watch": "觀看 Agent 示範",
+    "setup": "設定 OriaSSH",
+    "work": "在伺服器上工作",
+    "heroTitle": "讓本機 Agent 接手 SSH 工作",
+    "heroIntro": "在一張連線圖上管理主機、服務與轉發。OriaSSH 2.0 新增 Agent CLI，讓 Codex 使用既有 SSH 工作階段排錯、開發及部署。遠端無需安裝 Agent。",
+    "explore": "體驗 Agent CLI",
+    "heroAlt": "連線圖與 Codex 正在協作的 SSH 終端機",
+    "details": "詳情"
+  },
+  "en": {
+    "activity": "Agent activity",
+    "project": "Review project access",
+    "shared": "Open shared terminal",
+    "vnc": "Remote desktop",
+    "closeTab": "Close {{title}} tab",
+    "takeover": "Stop {{name}} access",
+    "draft": "Agent draft",
+    "delegate": "Hand over to {{name}}",
+    "headline": "Configure and use your SSH workspace with an agent",
+    "intro": "Ask your local agent to add a host, configure a service or tunnel, or design a theme. Once connected, it can troubleshoot your existing terminal and build and test code in a directory you approve.",
+    "projectGroup": "Projects",
+    "sample": "Demo hosts and command results are examples.",
+    "waiting": "Awaiting approval",
+    "rejected": "Denied",
+    "stories": {
+      "notebook": "Open the JupyterLab on home-lab from my computer.",
+      "hosts": "Switch default SSH login",
+      "canvas": "Arrange the hosts on my canvas",
+      "config": "Configuration",
+      "service": "Run service commands",
+      "proxy": "Open proxy browser",
+      "shared": "Why did my last cd command fail?",
+      "directory": "Execute terminal command",
+      "multiline": "Stage terminal command",
+      "project": "Update the remote package.json, then build and test the project.",
+      "exec": "Query",
+      "files": "Read a remote config file",
+      "folders": "New folder",
+      "delete": "Delete project files",
+      "transfer": "Upload my project folder",
+      "relay": "Send the build from home-lab to edge-node",
+      "theme": "Make a dark theme called Harbor with a navy background and teal accents.",
+      "vnc": "Open service · VNC",
+      "access": "Agent access",
+      "templates": "Set up start, stop and status commands for JupyterLab on home-lab.",
+      "ports": "Expose my local service on port 8080 to edge-node on port 18080.",
+      "onboarding": "Add staging from my SSH config and test the demo account.",
+      "deploy": "Upload my notebooks to home-lab and start JupyterLab."
+    },
+    "all": "All demos",
+    "commands": "View CLI commands",
+    "review": "Review the request in the OriaSSH window.",
+    "featured": {
+      "shared": {
+        "title": "Diagnose a terminal",
+        "stages": [
+          "Find my open SSH session",
+          "Read the failed command and its output",
+          "Draft the correction in the same terminal"
+        ],
+        "outcome": "The directory is named logs. The last command missed the s. I’ve drafted cd logs in the shared terminal for your review."
+      },
+      "project": {
+        "title": "Develop remotely",
+        "stages": [
+          "Grant access to the project folder",
+          "Review the changed file before overwriting it",
+          "Build the project and run its tests"
+        ],
+        "outcome": "The build and tests finished in the approved project folder."
+      },
+      "deploy": {
+        "title": "Deploy a service",
+        "stages": [
+          "Upload the notebooks folder and wait for the transfer",
+          "Start the service on the target host",
+          "Check that JupyterLab is running"
+        ],
+        "outcome": "The notebooks are in /srv/demo/notebooks and JupyterLab is running."
+      },
+      "notebook": {
+        "title": "Open a private service",
+        "stages": [
+          "Find JupyterLab on the server",
+          "Start and check the SSH port forward",
+          "Open the service at its local address"
+        ],
+        "outcome": "JupyterLab is available on local port 18888."
+      },
+      "onboarding": {
+        "title": "Configure a host",
+        "stages": [
+          "Import the staging host",
+          "Choose and approve the host and account",
+          "Test the SSH connection"
+        ],
+        "outcome": "The demo account can connect to staging."
+      },
+      "templates": {
+        "title": "Configure a service",
+        "stages": [
+          "Inspect the JupyterLab template",
+          "Draft the service and preview its port and commands",
+          "Apply the service commands"
+        ],
+        "outcome": "JupyterLab now has start, stop and status commands."
+      },
+      "ports": {
+        "title": "Configure a tunnel",
+        "stages": [
+          "Preview the remote listener and local destination",
+          "Create the Webhook reverse tunnel",
+          "Start it, check the listener, then stop the demo"
+        ],
+        "outcome": "The saved rule can be started again from the canvas."
+      },
+      "theme": {
+        "title": "Create a theme",
+        "stages": [
+          "Read the template and accent token",
+          "Create Harbor with the chosen colors",
+          "Apply the theme to the workspace"
+        ],
+        "outcome": "The workspace now uses Harbor."
+      }
+    },
+    "watch": "Watch agent demo",
+    "setup": "Configure OriaSSH",
+    "work": "Work on a server",
+    "heroTitle": "Put your local agent to work over SSH",
+    "heroIntro": "Map your hosts, services and tunnels in one workspace. With Agent CLI in OriaSSH 2.0, Codex can troubleshoot, build and deploy through your existing SSH sessions. The agent runs on your computer.",
+    "explore": "Explore Agent CLI",
+    "heroAlt": "Connection map and a live SSH terminal shared with Codex",
+    "details": "Details"
+  },
+  "ja": {
+    "activity": "エージェント活動",
+    "project": "プロジェクトの許可を確認",
+    "shared": "共有ターミナルを開く",
+    "vnc": "リモートデスクトップ",
+    "closeTab": "{{title}} タブを閉じる",
+    "takeover": "{{name}} の利用を停止",
+    "draft": "エージェントのコマンド案",
+    "delegate": "{{name}} に引き渡す",
+    "headline": "Agent と SSH ワークスペースを設定・操作",
+    "intro": "ローカルの Agent にホストの追加、サービスや転送の設定、テーマの作成を依頼できます。接続後は同じ端末でエラーを調べ、許可したディレクトリで開発やテストを進められます。",
+    "projectGroup": "プロジェクト",
+    "sample": "ホストと実行結果はデモ用です。",
+    "waiting": "承認待ち",
+    "rejected": "拒否",
+    "stories": {
+      "notebook": "手元の PC で home-lab の JupyterLab を開いて。",
+      "hosts": "既定の SSH 認証情報を切り替え",
+      "canvas": "キャンバスのホストを整列して",
+      "config": "構成管理",
+      "service": "サービスコマンドを実行",
+      "proxy": "プロキシブラウザーを開く",
+      "shared": "さっきの cd が失敗したのはなぜ？",
+      "directory": "端末コマンドを実行",
+      "multiline": "端末コマンドを入力欄にセット",
+      "project": "リモートの package.json を更新して、ビルドとテストを実行して。",
+      "exec": "照会",
+      "files": "リモートの設定ファイルを見せて",
+      "folders": "新しいフォルダー",
+      "delete": "プロジェクトファイルの削除",
+      "transfer": "プロジェクトフォルダーを転送して",
+      "relay": "home-lab のビルドを edge-node に転送して",
+      "theme": "紺色の背景と青緑のアクセントで Harbor テーマを作って。",
+      "vnc": "サービスを開く · VNC",
+      "access": "エージェントアクセス",
+      "templates": "home-lab の JupyterLab に開始・停止・状態確認を設定して。",
+      "ports": "edge-node の 18080 からローカルの 8080 に接続したい。",
+      "onboarding": "SSH 設定の staging を追加し、demo で接続を確認して。",
+      "deploy": "ノートブックを home-lab に送り JupyterLab を起動して。"
+    },
+    "all": "すべてのデモ",
+    "commands": "CLI コマンドを表示",
+    "review": "OriaSSH のウィンドウで依頼を確認してください。",
+    "featured": {
+      "shared": {
+        "title": "端末のエラー調査",
+        "stages": [
+          "作業中の SSH セッションを特定",
+          "失敗したコマンドと出力を確認",
+          "同じ端末に修正コマンドを用意"
+        ],
+        "outcome": "ディレクトリ名は logs です。直前のコマンドでは末尾の s が抜けていました。共有端末に cd logs を入力したので確認してください。"
+      },
+      "project": {
+        "title": "リモート開発",
+        "stages": [
+          "プロジェクトへのアクセスを許可",
+          "変更内容を確認して上書きを承認",
+          "ビルドとテストを実行"
+        ],
+        "outcome": "許可されたフォルダーでビルドとテストが完了しました。"
+      },
+      "deploy": {
+        "title": "サービスのデプロイ",
+        "stages": [
+          "notebooks を転送し、完了を待つ",
+          "対象ホストのサービスを起動",
+          "JupyterLab の状態を確認"
+        ],
+        "outcome": "/srv/demo/notebooks に転送し、JupyterLab が起動しました。"
+      },
+      "notebook": {
+        "title": "内部サービスの利用",
+        "stages": [
+          "サーバーの JupyterLab を特定",
+          "SSH ポート転送を開始して確認",
+          "ローカルアドレスで開く"
+        ],
+        "outcome": "ローカルポート 18888 から JupyterLab に接続できます。"
+      },
+      "onboarding": {
+        "title": "ホスト設定",
+        "stages": [
+          "staging を取り込む",
+          "ホストとアカウントを選んで許可",
+          "SSH 接続をテスト"
+        ],
+        "outcome": "demo で staging に接続できました。"
+      },
+      "templates": {
+        "title": "サービス設定",
+        "stages": [
+          "JupyterLab のテンプレートを確認",
+          "設定案でポートとコマンドを確認",
+          "コマンドを適用"
+        ],
+        "outcome": "JupyterLab の開始・停止・状態確認が設定されました。"
+      },
+      "ports": {
+        "title": "転送設定",
+        "stages": [
+          "待受ポートと転送先を確認",
+          "Webhook の逆方向転送を作成",
+          "開始して待受を確認し、デモを停止"
+        ],
+        "outcome": "ルールを保存しました。接続図から再開できます。"
+      },
+      "theme": {
+        "title": "テーマ作成",
+        "stages": [
+          "テンプレートとアクセント設定を確認",
+          "選んだ配色で Harbor を作成",
+          "ワークスペースに適用"
+        ],
+        "outcome": "Harbor に切り替えました。"
+      }
+    },
+    "watch": "Agent のデモを見る",
+    "setup": "OriaSSH を設定",
+    "work": "サーバーで作業",
+    "heroTitle": "ローカルの Agent と SSH で作業",
+    "heroIntro": "ホスト、サービス、転送をひとつの接続図で管理。OriaSSH 2.0 の Agent CLI では、手元の Codex が既存の SSH セッションで調査・開発・デプロイを行えます。",
+    "explore": "Agent CLI を体験",
+    "heroAlt": "接続図と Codex が共有する SSH 端末",
+    "details": "詳細"
+  },
+  "ko": {
+    "activity": "에이전트 활동",
+    "project": "프로젝트 접근 확인",
+    "shared": "공유 터미널 열기",
+    "vnc": "원격 데스크톱",
+    "closeTab": "{{title}} 탭 닫기",
+    "takeover": "{{name}} 접근 중지",
+    "draft": "에이전트 명령 초안",
+    "delegate": "{{name}}에게 넘기기",
+    "headline": "Agent로 SSH 작업 공간 설정 및 사용",
+    "intro": "로컬 Agent에 호스트 추가, 서비스와 포워딩 설정, 테마 제작을 요청하세요. 연결 후에는 같은 터미널에서 오류를 확인하고 승인된 폴더에서 코드를 수정하고 테스트할 수 있습니다.",
+    "projectGroup": "프로젝트",
+    "sample": "호스트와 명령 결과는 데모용 예시입니다.",
+    "waiting": "승인 대기 중",
+    "rejected": "거부됨",
+    "stories": {
+      "notebook": "내 컴퓨터에서 home-lab의 JupyterLab을 열어 줘.",
+      "hosts": "기본 SSH 로그인 전환",
+      "canvas": "캔버스의 호스트를 정렬해 줘",
+      "config": "구성 관리",
+      "service": "서비스 명령 실행",
+      "proxy": "프록시 브라우저 열기",
+      "shared": "방금 cd 명령이 왜 실패했지?",
+      "directory": "터미널 명령 실행",
+      "multiline": "터미널 명령 미리 입력",
+      "project": "원격 package.json을 수정하고 빌드와 테스트를 실행해 줘.",
+      "exec": "조회",
+      "files": "원격 설정 파일을 보여 줘",
+      "folders": "새 폴더",
+      "delete": "프로젝트 파일 삭제",
+      "transfer": "프로젝트 폴더를 서버에 올려 줘",
+      "relay": "home-lab에서 edge-node로 빌드 결과를 보내 줘",
+      "theme": "짙은 남색 배경과 청록색 강조색으로 Harbor 테마를 만들어 줘.",
+      "vnc": "서비스 열기 · VNC",
+      "access": "에이전트 접근",
+      "templates": "home-lab의 JupyterLab에 시작, 중지, 상태 명령을 설정해 줘.",
+      "ports": "edge-node의 18080에서 로컬 8080 서비스에 접근하게 해 줘.",
+      "onboarding": "SSH 설정에서 staging을 추가하고 demo 계정으로 연결해 줘.",
+      "deploy": "노트북을 home-lab에 업로드하고 JupyterLab을 시작해 줘."
+    },
+    "all": "모든 데모",
+    "commands": "CLI 명령 보기",
+    "review": "OriaSSH 창에서 요청을 확인하세요.",
+    "featured": {
+      "shared": {
+        "title": "터미널 오류 진단",
+        "stages": [
+          "사용 중인 SSH 세션 찾기",
+          "실패한 명령과 출력 확인",
+          "같은 터미널에 수정 명령 준비"
+        ],
+        "outcome": "디렉터리 이름은 logs입니다. 이전 명령에서 s가 빠졌습니다. 공유 터미널에 cd logs를 입력해 두었으니 확인하세요."
+      },
+      "project": {
+        "title": "원격 개발",
+        "stages": [
+          "프로젝트 폴더 접근 승인",
+          "파일 변경을 확인하고 덮어쓰기 승인",
+          "프로젝트 빌드 및 테스트 실행"
+        ],
+        "outcome": "허용한 폴더에서 빌드와 테스트를 마쳤습니다."
+      },
+      "deploy": {
+        "title": "서비스 배포",
+        "stages": [
+          "notebooks 폴더 업로드 후 완료 대기",
+          "대상 호스트의 서비스 시작",
+          "JupyterLab 실행 상태 확인"
+        ],
+        "outcome": "/srv/demo/notebooks로 업로드했고 JupyterLab이 실행 중입니다."
+      },
+      "notebook": {
+        "title": "내부 서비스 접속",
+        "stages": [
+          "서버에서 JupyterLab 찾기",
+          "SSH 포트 전달을 시작하고 확인",
+          "로컬 주소로 서비스 열기"
+        ],
+        "outcome": "로컬 포트 18888에서 JupyterLab에 접속할 수 있습니다."
+      },
+      "onboarding": {
+        "title": "호스트 설정",
+        "stages": [
+          "staging 호스트 가져오기",
+          "호스트와 계정을 선택하고 승인",
+          "SSH 연결 테스트"
+        ],
+        "outcome": "demo 계정으로 staging에 연결했습니다."
+      },
+      "templates": {
+        "title": "서비스 설정",
+        "stages": [
+          "JupyterLab 템플릿 확인",
+          "서비스 설정의 포트와 명령 미리 보기",
+          "서비스 명령 적용"
+        ],
+        "outcome": "시작, 중지, 상태 확인 명령이 설정되었습니다."
+      },
+      "ports": {
+        "title": "포워딩 설정",
+        "stages": [
+          "원격 포트와 로컬 대상 확인",
+          "Webhook 역방향 포워딩 생성",
+          "시작 후 상태를 확인하고 중지"
+        ],
+        "outcome": "규칙이 저장되어 연결도에서 다시 시작할 수 있습니다."
+      },
+      "theme": {
+        "title": "테마 만들기",
+        "stages": [
+          "템플릿과 강조색 확인",
+          "선택한 색상으로 Harbor 생성",
+          "작업 공간에 적용"
+        ],
+        "outcome": "Harbor 테마를 적용했습니다."
+      }
+    },
+    "watch": "Agent 데모 보기",
+    "setup": "OriaSSH 설정",
+    "work": "서버에서 작업",
+    "heroTitle": "로컬 Agent와 함께하는 SSH 작업",
+    "heroIntro": "하나의 연결도에서 호스트, 서비스, 터널을 관리하세요. OriaSSH 2.0의 Agent CLI로 내 컴퓨터의 Codex가 기존 SSH 세션에서 문제를 해결하고 빌드와 배포를 수행합니다.",
+    "explore": "Agent CLI 체험",
+    "heroAlt": "연결도와 Codex가 공유하는 SSH 터미널",
+    "details": "상세"
+  },
+  "de": {
+    "activity": "Agentenaktivität",
+    "project": "Projektzugriff prüfen",
+    "shared": "Gemeinsames Terminal öffnen",
+    "vnc": "Remotedesktop",
+    "closeTab": "Tab {{title}} schließen",
+    "takeover": "Zugriff für {{name}} beenden",
+    "draft": "Agent-Entwurf",
+    "delegate": "An {{name}} übergeben",
+    "headline": "Den SSH-Arbeitsbereich mit einem Agenten bedienen",
+    "intro": "Dein lokaler Agent kann Hosts hinzufügen, Dienste und Tunnel einrichten und Designs erstellen. In einer bestehenden Sitzung kann er Fehler untersuchen und in freigegebenen Verzeichnissen Code ändern und testen.",
+    "projectGroup": "Projekte",
+    "sample": "Hosts und Befehlsausgaben sind Beispieldaten.",
+    "waiting": "Bestätigung ausstehend",
+    "rejected": "Abgelehnt",
+    "stories": {
+      "notebook": "Öffne JupyterLab auf home-lab von meinem Rechner aus.",
+      "hosts": "Standard-SSH-Anmeldung wechseln",
+      "canvas": "Hosts auf der Arbeitsfläche anordnen",
+      "config": "Konfiguration",
+      "service": "Dienstbefehle ausführen",
+      "proxy": "Proxy-Browser öffnen",
+      "shared": "Warum ist mein letzter cd-Befehl fehlgeschlagen?",
+      "directory": "Terminalbefehl ausführen",
+      "multiline": "Terminalbefehl vorbereiten",
+      "project": "Aktualisiere die entfernte package.json und führe Build und Tests aus.",
+      "exec": "Abfragen",
+      "files": "Eine entfernte Konfigurationsdatei lesen",
+      "folders": "Neuer Ordner",
+      "delete": "Projektdateien löschen",
+      "transfer": "Projektordner hochladen",
+      "relay": "Übertrage den Build von home-lab auf edge-node",
+      "theme": "Erstelle Harbor mit dunkelblauem Hintergrund und türkisen Akzenten.",
+      "vnc": "Dienst öffnen · VNC",
+      "access": "Agentenzugriff",
+      "templates": "Richte Start, Stopp und Status für JupyterLab auf home-lab ein.",
+      "ports": "Leite Port 18080 auf edge-node an meinen lokalen Port 8080 weiter.",
+      "onboarding": "Importiere staging aus meiner SSH-Konfiguration und teste das Konto demo.",
+      "deploy": "Lade meine Notebooks auf home-lab und starte JupyterLab."
+    },
+    "all": "Alle Demos",
+    "commands": "CLI-Befehle anzeigen",
+    "review": "Prüfe die Anfrage im OriaSSH-Fenster.",
+    "featured": {
+      "shared": {
+        "title": "Terminalfehler untersuchen",
+        "stages": [
+          "Offene SSH-Sitzung finden",
+          "Befehl und Fehlermeldung lesen",
+          "Korrektur im selben Terminal vorbereiten"
+        ],
+        "outcome": "Der Ordner heißt logs. Im letzten Befehl fehlte das s. Im gemeinsamen Terminal steht cd logs zur Prüfung bereit."
+      },
+      "project": {
+        "title": "Remote entwickeln",
+        "stages": [
+          "Projektordner freigeben",
+          "Dateiänderung vor dem Überschreiben prüfen",
+          "Projekt bauen und testen"
+        ],
+        "outcome": "Build und Tests im freigegebenen Ordner sind abgeschlossen."
+      },
+      "deploy": {
+        "title": "Dienst bereitstellen",
+        "stages": [
+          "Ordner notebooks hochladen und Übertragung abwarten",
+          "Dienst auf dem Zielhost starten",
+          "Status von JupyterLab prüfen"
+        ],
+        "outcome": "Die Notebooks liegen in /srv/demo/notebooks und JupyterLab läuft."
+      },
+      "notebook": {
+        "title": "Internen Dienst öffnen",
+        "stages": [
+          "JupyterLab auf dem Server finden",
+          "SSH-Portweiterleitung starten und prüfen",
+          "Dienst über die lokale Adresse öffnen"
+        ],
+        "outcome": "JupyterLab ist über den lokalen Port 18888 erreichbar."
+      },
+      "onboarding": {
+        "title": "Host einrichten",
+        "stages": [
+          "Host staging importieren",
+          "Host und Konto auswählen und freigeben",
+          "SSH-Verbindung testen"
+        ],
+        "outcome": "Das Konto demo kann sich mit staging verbinden."
+      },
+      "templates": {
+        "title": "Dienst einrichten",
+        "stages": [
+          "JupyterLab-Vorlage prüfen",
+          "Port und Befehle im Entwurf prüfen",
+          "Dienstbefehle anwenden"
+        ],
+        "outcome": "Die Befehle für Start, Stopp und Status sind eingerichtet."
+      },
+      "ports": {
+        "title": "Tunnel einrichten",
+        "stages": [
+          "Listener und Ziel prüfen",
+          "Webhook-Rückwärtstunnel erstellen",
+          "Starten, Listener prüfen und Demo stoppen"
+        ],
+        "outcome": "Die gespeicherte Regel lässt sich erneut starten."
+      },
+      "theme": {
+        "title": "Design erstellen",
+        "stages": [
+          "Vorlage und Akzentfarbe prüfen",
+          "Harbor mit den gewählten Farben erstellen",
+          "Design anwenden"
+        ],
+        "outcome": "Der Arbeitsbereich verwendet Harbor."
+      }
+    },
+    "watch": "Agent-Demo ansehen",
+    "setup": "OriaSSH einrichten",
+    "work": "Auf dem Server arbeiten",
+    "heroTitle": "Mit dem lokalen Agenten über SSH arbeiten",
+    "heroIntro": "Verwalte Hosts, Dienste und Tunnel in einer Ansicht. Mit der Agent CLI in OriaSSH 2.0 kann Codex bestehende SSH-Sitzungen für Fehlersuche, Entwicklung und Deployment nutzen. Der Agent läuft auf deinem Rechner.",
+    "explore": "Agent CLI ausprobieren",
+    "heroAlt": "Verbindungsplan und mit Codex geteiltes SSH-Terminal",
+    "details": "Details"
+  },
+  "fr": {
+    "activity": "Activité des agents",
+    "project": "Vérifier l’accès au projet",
+    "shared": "Ouvrir le terminal partagé",
+    "vnc": "Bureau distant",
+    "closeTab": "Fermer l’onglet {{title}}",
+    "takeover": "Arrêter l’accès de {{name}}",
+    "draft": "Commande proposée par l’agent",
+    "delegate": "Passer la main à {{name}}",
+    "headline": "Configurez et utilisez votre espace SSH avec un agent",
+    "intro": "Votre agent local peut ajouter un hôte, configurer un service ou un tunnel et créer un thème. Une fois connecté, il peut diagnostiquer une erreur dans votre terminal et tester du code dans un dossier autorisé.",
+    "projectGroup": "Projets",
+    "sample": "Les hôtes et les résultats des commandes sont des exemples.",
+    "waiting": "En attente de confirmation",
+    "rejected": "Refusé",
+    "stories": {
+      "notebook": "Ouvre le JupyterLab de home-lab depuis mon ordinateur.",
+      "hosts": "Changer la connexion SSH par défaut",
+      "canvas": "Organiser les hôtes sur le canevas",
+      "config": "Configuration",
+      "service": "Exécuter les commandes de service",
+      "proxy": "Ouvrir le navigateur proxy",
+      "shared": "Pourquoi ma dernière commande cd a-t-elle échoué ?",
+      "directory": "Exécuter la commande du terminal",
+      "multiline": "Préremplir la commande du terminal",
+      "project": "Modifie le fichier package.json distant, puis compile et teste le projet.",
+      "exec": "Requêtes",
+      "files": "Lire un fichier de configuration distant",
+      "folders": "Nouveau dossier",
+      "delete": "Supprimer des fichiers du projet",
+      "transfer": "Envoyer mon dossier de projet",
+      "relay": "Transfère le build de home-lab vers edge-node",
+      "theme": "Crée Harbor avec un fond bleu marine et des accents turquoise.",
+      "vnc": "Ouvrir le service · VNC",
+      "access": "Accès des agents",
+      "templates": "Configure le démarrage, l’arrêt et le suivi de JupyterLab sur home-lab.",
+      "ports": "Relie le port 18080 de edge-node à mon service local sur le port 8080.",
+      "onboarding": "Ajoute staging depuis ma configuration SSH et teste le compte demo.",
+      "deploy": "Envoie mes notebooks sur home-lab et démarre JupyterLab."
+    },
+    "all": "Toutes les démos",
+    "commands": "Voir les commandes CLI",
+    "review": "Examinez la demande dans la fenêtre OriaSSH.",
+    "featured": {
+      "shared": {
+        "title": "Diagnostiquer le terminal",
+        "stages": [
+          "Retrouver ma session SSH ouverte",
+          "Lire la commande et son message d’erreur",
+          "Préparer la correction dans le même terminal"
+        ],
+        "outcome": "Le dossier s’appelle logs. Il manquait le s dans la commande. J’ai préparé cd logs dans le terminal partagé pour validation."
+      },
+      "project": {
+        "title": "Développer à distance",
+        "stages": [
+          "Autoriser l’accès au dossier du projet",
+          "Vérifier les changements avant l’écrasement",
+          "Compiler le projet et lancer les tests"
+        ],
+        "outcome": "La compilation et les tests sont terminés dans le dossier autorisé."
+      },
+      "deploy": {
+        "title": "Déployer un service",
+        "stages": [
+          "Envoyer le dossier notebooks et attendre la fin du transfert",
+          "Démarrer le service sur l’hôte cible",
+          "Vérifier l’état de JupyterLab"
+        ],
+        "outcome": "Les notebooks sont dans /srv/demo/notebooks et JupyterLab fonctionne."
+      },
+      "notebook": {
+        "title": "Ouvrir un service privé",
+        "stages": [
+          "Trouver JupyterLab sur le serveur",
+          "Établir et vérifier la redirection SSH",
+          "Ouvrir le service à son adresse locale"
+        ],
+        "outcome": "JupyterLab est accessible sur le port local 18888."
+      },
+      "onboarding": {
+        "title": "Configurer un hôte",
+        "stages": [
+          "Importer l’hôte staging",
+          "Choisir et autoriser l’hôte et le compte",
+          "Tester la connexion SSH"
+        ],
+        "outcome": "Le compte demo peut se connecter à staging."
+      },
+      "templates": {
+        "title": "Configurer un service",
+        "stages": [
+          "Consulter le modèle JupyterLab",
+          "Vérifier le port et les commandes proposés",
+          "Appliquer les commandes du service"
+        ],
+        "outcome": "Les commandes de démarrage, d’arrêt et de suivi sont configurées."
+      },
+      "ports": {
+        "title": "Configurer un tunnel",
+        "stages": [
+          "Vérifier le port distant et la destination locale",
+          "Créer le tunnel inverse Webhook",
+          "Démarrer, vérifier l’écoute puis arrêter la démo"
+        ],
+        "outcome": "La règle enregistrée peut être relancée depuis le schéma."
+      },
+      "theme": {
+        "title": "Créer un thème",
+        "stages": [
+          "Consulter le modèle et la couleur d’accent",
+          "Créer Harbor avec les couleurs choisies",
+          "Appliquer le thème"
+        ],
+        "outcome": "L’espace de travail utilise Harbor."
+      }
+    },
+    "watch": "Voir la démo Agent",
+    "setup": "Configurer OriaSSH",
+    "work": "Travailler sur un serveur",
+    "heroTitle": "Travaillez en SSH avec votre agent local",
+    "heroIntro": "Gérez vos hôtes, services et tunnels sur un même schéma. Avec Agent CLI dans OriaSSH 2.0, Codex peut diagnostiquer, développer et déployer via vos sessions SSH existantes, depuis votre ordinateur.",
+    "explore": "Découvrir Agent CLI",
+    "heroAlt": "Schéma de connexion et terminal SSH partagé avec Codex",
+    "details": "Détails"
+  },
+  "ru": {
+    "activity": "Активность агентов",
+    "project": "Проверить доступ к проекту",
+    "shared": "Открыть общий терминал",
+    "vnc": "Удалённый рабочий стол",
+    "closeTab": "Закрыть вкладку {{title}}",
+    "takeover": "Прекратить доступ {{name}}",
+    "draft": "Команда от агента",
+    "delegate": "Передать управление {{name}}",
+    "headline": "Настраивайте SSH и работайте с агентом",
+    "intro": "Попросите локального агента добавить хост, настроить сервис или туннель, создать тему. После подключения он может найти ошибку в вашем терминале и запустить тесты в разрешённой папке.",
+    "projectGroup": "Проекты",
+    "sample": "Хосты и результаты команд приведены для примера.",
+    "waiting": "Ожидается подтверждение",
+    "rejected": "Отклонено",
+    "stories": {
+      "notebook": "Открой JupyterLab с home-lab на моём компьютере.",
+      "hosts": "Сменить учётную запись SSH по умолчанию",
+      "canvas": "Расставить хосты на схеме",
+      "config": "Конфигурация",
+      "service": "Выполнять команды служб",
+      "proxy": "Открыть браузер через прокси",
+      "shared": "Почему не сработала последняя команда cd?",
+      "directory": "Выполнить команду в терминале",
+      "multiline": "Подставить команду в терминал",
+      "project": "Обнови удалённый package.json, собери проект и запусти тесты.",
+      "exec": "Запросы",
+      "files": "Прочитать удалённый файл настроек",
+      "folders": "Новая папка",
+      "delete": "Удаление файлов проекта",
+      "transfer": "Загрузить папку проекта на сервер",
+      "relay": "Передай сборку с home-lab на edge-node",
+      "theme": "Создай тему Harbor с тёмно-синим фоном и бирюзовыми акцентами.",
+      "vnc": "Открыть сервис · VNC",
+      "access": "Доступ агентов",
+      "templates": "Настрой запуск, остановку и проверку JupyterLab на home-lab.",
+      "ports": "Соедини порт 18080 на edge-node с моим локальным портом 8080.",
+      "onboarding": "Добавь staging из конфигурации SSH и проверь вход под demo.",
+      "deploy": "Загрузи мои блокноты на home-lab и запусти JupyterLab."
+    },
+    "all": "Все примеры",
+    "commands": "Показать команды CLI",
+    "review": "Проверьте запрос в окне OriaSSH.",
+    "featured": {
+      "shared": {
+        "title": "Разобрать ошибку",
+        "stages": [
+          "Найти открытую сессию SSH",
+          "Прочитать команду и сообщение об ошибке",
+          "Подготовить исправление в том же терминале"
+        ],
+        "outcome": "Каталог называется logs. В предыдущей команде пропущена буква s. Я подготовил cd logs в общем терминале для проверки."
+      },
+      "project": {
+        "title": "Разработать на сервере",
+        "stages": [
+          "Разрешить доступ к папке проекта",
+          "Проверить изменения перед перезаписью",
+          "Собрать проект и запустить тесты"
+        ],
+        "outcome": "Сборка и тесты в разрешённой папке завершены."
+      },
+      "deploy": {
+        "title": "Развернуть сервис",
+        "stages": [
+          "Загрузить папку notebooks и дождаться передачи",
+          "Запустить сервис на целевом сервере",
+          "Проверить состояние JupyterLab"
+        ],
+        "outcome": "Блокноты в /srv/demo/notebooks, JupyterLab запущен."
+      },
+      "notebook": {
+        "title": "Открыть внутренний сервис",
+        "stages": [
+          "Найти JupyterLab на сервере",
+          "Настроить и проверить проброс порта SSH",
+          "Открыть сервис по локальному адресу"
+        ],
+        "outcome": "JupyterLab доступен на локальном порту 18888."
+      },
+      "onboarding": {
+        "title": "Настроить хост",
+        "stages": [
+          "Импортировать хост staging",
+          "Выбрать и разрешить хост и аккаунт",
+          "Проверить SSH-соединение"
+        ],
+        "outcome": "Аккаунт demo подключается к staging."
+      },
+      "templates": {
+        "title": "Настроить сервис",
+        "stages": [
+          "Изучить шаблон JupyterLab",
+          "Проверить порт и команды в плане",
+          "Применить команды сервиса"
+        ],
+        "outcome": "Настроены запуск, остановка и проверка состояния."
+      },
+      "ports": {
+        "title": "Настроить туннель",
+        "stages": [
+          "Проверить порт и адрес назначения",
+          "Создать обратный туннель Webhook",
+          "Запустить, проверить порт и остановить туннель"
+        ],
+        "outcome": "Правило сохранено. Его можно снова запустить на схеме."
+      },
+      "theme": {
+        "title": "Создать тему",
+        "stages": [
+          "Изучить шаблон и цвет акцента",
+          "Создать Harbor с выбранными цветами",
+          "Применить тему"
+        ],
+        "outcome": "Рабочая область использует Harbor."
+      }
+    },
+    "watch": "Посмотреть демо агента",
+    "setup": "Настроить OriaSSH",
+    "work": "Работать на сервере",
+    "heroTitle": "Работайте по SSH с локальным агентом",
+    "heroIntro": "Управляйте хостами, сервисами и туннелями на одной схеме. С Agent CLI в OriaSSH 2.0 локальный Codex использует ваши SSH-сессии для диагностики, разработки и развёртывания.",
+    "explore": "Посмотреть Agent CLI",
+    "heroAlt": "Схема подключений и SSH-терминал, доступный Codex",
+    "details": "Подробнее"
+  }
+}

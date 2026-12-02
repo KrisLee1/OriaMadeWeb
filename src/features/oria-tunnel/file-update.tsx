@@ -13,7 +13,7 @@ export function TunnelFileUpdate({locale}: {locale: Locale}) {
     <header className="tunnel-section-heading">
       <h2 id="file-update-title">{copy.title}</h2><p>{copy.intro}</p>
     </header>
-    <FeatureTour features={copy.highlights.map((title, i) => ({title, description: copy.changes[i]}))} scenes={fileScenes} reverse>
+    <FeatureTour agent={{locale,stories:{browse:'folders',queue:'transfer',preview:'files',drop:'relay'}}} features={copy.highlights.map((title, i) => ({title, description: copy.changes[i]}))} scenes={fileScenes} reverse>
       {index => <FileWorkspaceDemo locale={locale} scene={fileScenes[index]} showNotice={false}/>}
     </FeatureTour>
     <p className="file-demo-disclosure">{copy.demoNotice}</p>

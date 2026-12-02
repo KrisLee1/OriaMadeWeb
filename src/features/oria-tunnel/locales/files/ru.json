@@ -120,5 +120,10 @@
   "discoveredSize": "Объём найденных файлов",
   "scanningPath": "Текущий путь",
   "elapsed": "Прошло",
-  "clearFilters": "Сбросить фильтры"
+  "clearFilters": "Сбросить фильтры",
+  "delete": "Удалить",
+  "permanentDelete": "Удалить удалённый объект и его содержимое навсегда? Отменить это нельзя.",
+  "deleting": "Удаление",
+  "deleteProgress": "Удалено: {{deleted}} · Найдено: {{discovered}}",
+  "deleteStopping": "Остановка удаления…"
 }

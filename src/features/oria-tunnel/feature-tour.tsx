@@ -1,17 +1,22 @@
 'use client'
 
 import {useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode} from 'react'
+import type {Locale} from '@/i18n/config'
+import {AgentStoryLink} from './agent-story-link'
+import type {AgentStory} from './agent-stories'
 import {CardArt} from './card-art'
 import './feature-tour.css'
 
 type Feature = {title: string; description: string}
 
-export function FeatureTour({features, scenes, reverse, strip = false, children}: {
+export function FeatureTour({features, scenes, reverse, strip = false, showCaption = true, agent, initialIndex=0, onSceneChange, children}: {
+  showCaption?:boolean; initialIndex?:number; onSceneChange?:(index:number)=>void;
+  agent?: {locale:Locale; stories:Record<string,AgentStory>};
   features: readonly Feature[]; scenes: readonly string[]; reverse?: boolean; strip?: boolean; children: (index: number, select: (index: number) => void) => ReactNode
 }) {
-  const [active, setActive] = useState(0)
-  const current = useRef(0)
-  const progress = useRef(0)
+  const [active, setActive] = useState(initialIndex)
+  const current = useRef(initialIndex)
+  const progress = useRef(initialIndex / Math.max(1,features.length-1))
   const track = useRef<HTMLDivElement>(null)
   const pin = useRef<HTMLDivElement>(null)
   const tour = useRef<HTMLDivElement>(null), list = useRef<HTMLDivElement>(null)
@@ -20,8 +25,7 @@ export function FeatureTour({features, scenes, reverse, strip = false, children}
   const demoId = useId()
   function select(index: number) {
     const viewport = track.current!
-    current.current = index
-    setActive(index)
+    if(current.current!==index){ current.current=index;setActive(index);onSceneChange?.(index) }
     const distance = viewport.scrollHeight - viewport.clientHeight
     progress.current = index / (features.length - 1)
     if (distance > 0) viewport.scrollTop = distance * progress.current
@@ -119,7 +123,8 @@ export function FeatureTour({features, scenes, reverse, strip = false, children}
   useEffect(() => {
     const viewport = track.current!, group = tour.current!
     const demo = stage.current!
-    let interacting = false
+    // Focus, layout and scrollIntoView can scroll the native track without a visitor choosing a new scene.
+    let interacting = true
     // Moving a focused editor between panes can scroll the surrounding sticky
     // track. Keep its scene until the reader actually scrolls or picks a card.
     const keepScene = () => { interacting = true }
@@ -138,7 +143,7 @@ export function FeatureTour({features, scenes, reverse, strip = false, children}
       }
       progress.current = Math.max(0, Math.min(1, viewport.scrollTop / distance))
       const index = Math.round(progress.current * (features.length - 1))
-      if (current.current !== index) { current.current = index; setActive(index) }
+      if (current.current !== index) { current.current = index; setActive(index);onSceneChange?.(index) }
     }
     function arm() {
       const rect = group.getBoundingClientRect()
@@ -172,7 +177,7 @@ export function FeatureTour({features, scenes, reverse, strip = false, children}
       window.removeEventListener('scroll', arm)
       window.removeEventListener('resize', arm)
     }
-  }, [features.length])
+  }, [features.length,onSceneChange])
 
   return <><div className="tunnel-tour-track" role="region" aria-label={features.map(f => f.title).join(" · ")} tabIndex={0} ref={track} style={{'--tour-intervals':features.length-1} as CSSProperties}>
     <div className="tunnel-tour-pin" ref={pin}>
@@ -199,9 +204,9 @@ export function FeatureTour({features, scenes, reverse, strip = false, children}
     </div>
     </div>
   </div>
-    <div className="workspace-caption">
+    {showCaption && <div className="workspace-caption">
       {features.map((feature, index) => <p key={feature.title} aria-hidden={index !== active}>
-        <strong>{feature.title}</strong>{feature.description}
+        <strong>{feature.title}</strong>{feature.description}{agent && index===active && agent.stories[scenes[index]] && <AgentStoryLink locale={agent.locale} story={agent.stories[scenes[index]]}/>}
       </p>)}
-    </div></>
+    </div>}</>
 }

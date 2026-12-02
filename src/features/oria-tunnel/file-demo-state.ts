@@ -12,7 +12,7 @@ export const sampleFiles:DemoFile[]=[
  {name:'config.json',created:sampleTime(45),modified:sampleTime(4),size:'0.5 KB',content:'{\n  "name": "demo-workspace",\n  "port": 3000,\n  "environment": "sample"\n}\n'},
  {name:'.env.example',created:sampleTime(9),modified:sampleTime(9),size:'0.1 KB',content:'APP_ENV=demo\nAPP_PORT=3000\n'},
 ]
-export type DemoTransfer={id:number;name:string;source:string;target:string;direction:'upload'|'download'|'remoteTransfer';submitted?:number;elapsedSeconds?:number;scan?:{items:number;bytes:number;path:string};phase:'preparing'|'transferring'|'paused'|'completed'|'cancelled';percent:number;size?:number;folder?:boolean;batch?:{name:string;folder?:boolean}[];transport?:'directTransfer'|'viaLocal'}
+export type DemoTransfer={id:number;name:string;source:string;target:string;direction:'upload'|'download'|'remoteTransfer'|'delete';deletion?:{paths:string[];deleted:number};submitted?:number;elapsedSeconds?:number;scan?:{items:number;bytes:number;path:string};phase:'deleting'|'preparing'|'transferring'|'paused'|'completed'|'cancelled';percent:number;size?:number;folder?:boolean;batch?:{name:string;folder?:boolean}[];transport?:'directTransfer'|'viaLocal'}
 export const sampleTransfers:DemoTransfer[]=[
  {id:1,submitted:sampleTime(0),elapsedSeconds:18,name:'src',source:'This computer · /Projects/demo',target:'dev-workspace · /srv/demo',direction:'upload',phase:'transferring',percent:64,size:14680064,batch:[{name:'src',folder:true},{name:'README.md'}]},
  {id:2,submitted:sampleTime(1),elapsedSeconds:2,name:'README.md',source:'dev-workspace · /srv/demo/README.md',target:'This computer · /Projects/demo/README.md',direction:'download',phase:'completed',percent:100,size:2458},

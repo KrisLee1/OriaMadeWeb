@@ -5,11 +5,10 @@ import {downloadCopy} from './download-copy'
 import {CardArt} from './card-art'
 import {TunnelDownloadButton} from './download-button'
 import {fileSize, installerAsset, installers, tunnelRelease} from './release'
-import {terminalUpdateCopy, terminalVersion} from './terminal-update-copy'
+import agentCopy from './locales/v2.json'
 
 export function TunnelDownloadPage({locale}: {locale: Locale}) {
   const c = downloadCopy[locale]
-  const terminal = terminalUpdateCopy[locale]
   const guideUrl = locale === 'zh-CN'
     ? 'https://github.com/KrisLee1/OriaSSH#快速上手'
     : `https://github.com/KrisLee1/OriaSSH/blob/master/docs/readme/README.${locale}.md`
@@ -19,7 +18,7 @@ export function TunnelDownloadPage({locale}: {locale: Locale}) {
       <div>
         <p className="tunnel-release-version">OriaSSH {tunnelRelease.version} · macOS / Windows</p>
         <h1>{c.title}</h1>
-        <p className="tunnel-download-summary">{c.upgradeNote}</p>
+        <p className="tunnel-download-summary">{agentCopy[locale].heroIntro}</p>
       </div>
       <TunnelDownloadButton locale={locale}/>
     </Reveal>
@@ -52,7 +51,7 @@ export function TunnelDownloadPage({locale}: {locale: Locale}) {
         <a className="tunnel-card" href={tunnelRelease.releaseUrl}>{tunnelRelease.version} · {c.releaseNotes}<ArrowUpRight size={15}/></a>
         <a className="tunnel-card" href="https://github.com/KrisLee1/OriaSSH/releases">{c.previousReleases}<ArrowUpRight size={15}/></a>
         <a className="tunnel-card" href={guideUrl}>{c.guide}<ArrowUpRight size={15}/></a>
-        <a className="tunnel-card" href={localizedPath(locale, '/oria-ssh') + '#terminal'}>{terminalVersion} · {terminal.title}<ArrowUpRight size={15}/></a>
+        <a className="tunnel-card" href={localizedPath(locale, '/oria-ssh') + '#agent'}>{agentCopy[locale].explore}<ArrowUpRight size={15}/></a>
       </div>
     </Reveal>
   </main>

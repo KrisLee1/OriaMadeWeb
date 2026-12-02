@@ -120,5 +120,10 @@
   "discoveredSize": "検出済みのサイズ",
   "scanningPath": "スキャン中のパス",
   "elapsed": "経過時間",
-  "clearFilters": "絞り込みを解除"
+  "clearFilters": "絞り込みを解除",
+  "delete": "削除",
+  "permanentDelete": "リモート項目とその内容を完全に削除しますか？元に戻せません。",
+  "deleting": "削除中",
+  "deleteProgress": "削除済み {{deleted}} 件 · 検出 {{discovered}} 件",
+  "deleteStopping": "削除を停止中…"
 }

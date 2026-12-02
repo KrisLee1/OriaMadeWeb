@@ -17,6 +17,19 @@ import type {DemoTransfer} from './file-demo-state'
 const sizes=(bytes:number)=>bytes<1024?`${bytes} B`:`${(bytes/1024**Math.floor(Math.log(bytes)/Math.log(1024))).toFixed(1)} ${['B','KiB','MiB','GiB'][Math.floor(Math.log(bytes)/Math.log(1024))]}`
 function FileTransferItem({task,locale,copy,onAction,onClear,showBatch}:{locale:Locale;showBatch:boolean;task:DemoTransfer;copy:FileDemoCopy;onAction:(task:DemoTransfer,action:'pause'|'resume'|'cancel')=>void;onClear:()=>void}) {
  const [expanded,setExpanded]=useState(showBatch),moving=task.phase==='transferring'||task.phase==='preparing',active=moving||task.phase==='paused',Icon=task.direction==='upload'?Upload:task.direction==='download'?Download:ArrowRightLeft
+ if(task.deletion) {
+  const {paths,deleted}=task.deletion
+  const path=paths[Math.min(deleted,paths.length-1)]
+  const running=task.phase==='deleting'
+  return <article className="files-transfer-row" data-file-delete="">
+   <FileArtwork name={task.name} kind={task.folder?'directory':'file'} className="files-transfer-artwork"/>
+   <div className="files-transfer-heading"><div className="files-transfer-name"><strong>{task.name}</strong><span className="files-transfer-direction" title={copy.delete}><Trash2/></span></div>
+    <span role="status" className={'files-transfer-state files-state-'+task.phase}>{copy[task.phase]}</span>
+    <FileDemoButton label={running?copy.cancel:copy.clear} onClick={()=>running?onAction(task,'cancel'):onClear()}>{running?<X/>:<Trash2/>}</FileDemoButton></div>
+   <div className="files-transfer-subline"><span>{copy.deleteProgress.replace('{{deleted}}',String(deleted)).replace('{{discovered}}',String(paths.length))}</span>
+   <span className="truncate" title={path}>{task.source} · <bdi>{path}</bdi></span></div>
+  </article>
+ }
  const total=task.size??0, bytes=Math.round(total*task.percent/100),endpoint=(value:string)=>value.replace('This computer',copy.local)
  const started=new Date(task.submitted??sampleTime(0))
  const scan=task.phase==='preparing'?task.scan:null
@@ -39,7 +52,7 @@ function FileTransferItem({task,locale,copy,onAction,onClear,showBatch}:{locale:
    </Tooltip.Trigger><Tooltip.Portal><Tooltip.Positioner className="site-popup-positioner" sideOffset={4}><Tooltip.Popup role="tooltip" className="file-metrics-popup floating-surface">
     <dl>{metrics.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
    </Tooltip.Popup></Tooltip.Positioner></Tooltip.Portal></Tooltip.Root>
-   <time className="files-transfer-time" dateTime={started.toLocaleDateString('sv-SE')}>{started.toLocaleString(locale,{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}</time><span className={`files-transfer-state files-state-${task.phase}`}>{copy[task.phase]}</span>
+   <time className="files-transfer-time" dateTime={started.toLocaleDateString('sv-SE')}>{started.toLocaleString(locale,{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).replace(/\p{Zs}/gu,' ')}</time><span className={`files-transfer-state files-state-${task.phase}`}>{copy[task.phase]}</span>
    <div className="files-transfer-actions">{active?<><FileDemoButton label={`${moving?copy.pause:copy.resume} · ${task.name}`} onClick={()=>onAction(task,moving?'pause':'resume')}>{moving?<Pause/>:<Play/>}</FileDemoButton><FileDemoButton label={`${copy.cancel} · ${task.name}`} onClick={()=>onAction(task,'cancel')}><X/></FileDemoButton></>:<FileDemoButton label={`${copy.clear} · ${task.name}`} onClick={onClear}><Trash2/></FileDemoButton>}</div>
   </div>
   <div className="files-transfer-subline"><div className="files-transfer-paths"><span className="files-transfer-endpoint"><code title={endpoint(task.source)}>{endpoint(task.source)}</code></span><ArrowRight/><span className="files-transfer-endpoint"><code title={endpoint(task.target)}>{endpoint(task.target)}</code></span></div><dl className="files-transfer-metrics">
@@ -50,7 +63,7 @@ function FileTransferItem({task,locale,copy,onAction,onClear,showBatch}:{locale:
 
 export function FileDemoQueue({copy,tasks,locale,dateScene=false,onAction,onClear,showBatch=false}:{dateScene?:boolean;locale:Locale;showBatch?:boolean;copy:FileDemoCopy;tasks:DemoTransfer[];onAction:(task:DemoTransfer,action:'pause'|'resume'|'cancel')=>void;onClear:(id?:number)=>void}) {
  const [expanded,setExpanded]=useState(true),[filter,setFilter]=useState('all'),[newest,setNewest]=useState(true),[grouping,setGrouping]=useState(dateScene?'time':'type')
- const filtered=tasks.filter(task=>filter==='all'||filter==='active'&&['preparing','transferring'].includes(task.phase)||filter==='finished'&&['completed','cancelled'].includes(task.phase)||filter==='attention'&&task.phase==='paused').toSorted((a,b)=>((a.submitted??sampleTime(0))-(b.submitted??sampleTime(0))||a.id-b.id)*(newest?-1:1))
+ const filtered=tasks.filter(task=>filter==='all'||filter==='active'&&['preparing','transferring','deleting'].includes(task.phase)||filter==='finished'&&['completed','cancelled'].includes(task.phase)||filter==='attention'&&task.phase==='paused').toSorted((a,b)=>((a.submitted??sampleTime(0))-(b.submitted??sampleTime(0))||a.id-b.id)*(newest?-1:1))
  const groupKey=(task:DemoTransfer)=>grouping==='type'?task.direction:grouping==='source'?task.source.split(' · ')[0]:grouping==='target'?task.target.split(' · ')[0]:''
  const grouped:Record<string,DemoTransfer[]>={}
  for(const task of filtered)(grouped[groupKey(task)]??=[]).push(task)

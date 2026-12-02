@@ -1,37 +1,37 @@
 {
-  "version": "v1.0.0",
-  "publishedAt": "2026-11-25T10:20:18Z",
-  "releaseUrl": "https://github.com/KrisLee1/OriaSSH/releases/tag/v1.0.0",
+  "version": "v2.0.0",
+  "publishedAt": "2026-12-01T17:20:58Z",
+  "releaseUrl": "https://github.com/KrisLee1/OriaSSH/releases/tag/v2.0.0",
   "assets": {
-    "OriaSSH_1.0.0_aarch64.dmg": {
-      "url": "https://github.com/KrisLee1/OriaSSH/releases/download/v1.0.0/OriaSSH_1.0.0_aarch64.dmg",
-      "size": 17232520,
-      "sha256": "62772d9070eb91dffe8b906a9e649c66895d4e98f12a77f8b1dfee5c4fefde3b"
+    "OriaSSH_2.0.0_aarch64.dmg": {
+      "url": "https://github.com/KrisLee1/OriaSSH/releases/download/v2.0.0/OriaSSH_2.0.0_aarch64.dmg",
+      "size": 20365936,
+      "sha256": "06fbbaaee8655fbd3f02ee91d18e25a2cf4437614515130a6b78abd015f752ba"
     },
-    "OriaSSH_1.0.0_aarch64.zip": {
-      "url": "https://github.com/KrisLee1/OriaSSH/releases/download/v1.0.0/OriaSSH_1.0.0_aarch64.zip",
-      "size": 18729500,
-      "sha256": "71df91794aceae972c005d2d473405eadeaaa752d79204a8a5101c8ed02a78f2"
+    "OriaSSH_2.0.0_aarch64.zip": {
+      "url": "https://github.com/KrisLee1/OriaSSH/releases/download/v2.0.0/OriaSSH_2.0.0_aarch64.zip",
+      "size": 21873333,
+      "sha256": "9b2099bdd79d4fa793078e0d4b31f13f499933f510eff4ef64b467a243e3dd98"
     },
-    "OriaSSH_1.0.0_arm64-setup.exe": {
-      "url": "https://github.com/KrisLee1/OriaSSH/releases/download/v1.0.0/OriaSSH_1.0.0_arm64-setup.exe",
-      "size": 14012384,
-      "sha256": "e8d9ac65b297d7e600366ddda766b16d0b953d943e5b6f1b5a4eb57a9a443991"
+    "OriaSSH_2.0.0_arm64-setup.exe": {
+      "url": "https://github.com/KrisLee1/OriaSSH/releases/download/v2.0.0/OriaSSH_2.0.0_arm64-setup.exe",
+      "size": 17124036,
+      "sha256": "62c04f6a7b028369bc50ddd9c9898e1feaaa222c37f2041e5681026320a981f6"
     },
-    "OriaSSH_1.0.0_x64-setup.exe": {
-      "url": "https://github.com/KrisLee1/OriaSSH/releases/download/v1.0.0/OriaSSH_1.0.0_x64-setup.exe",
-      "size": 14615066,
-      "sha256": "04e7a8b365e6028bf66878040d0e722f25f41cbf57fd2fa49add665817a27e4d"
+    "OriaSSH_2.0.0_x64-setup.exe": {
+      "url": "https://github.com/KrisLee1/OriaSSH/releases/download/v2.0.0/OriaSSH_2.0.0_x64-setup.exe",
+      "size": 18185971,
+      "sha256": "6f898b3031619b0e06b735186cbe9649e4ba7accf16bffad0795491f7fb260ae"
     },
-    "OriaSSH_1.0.0_x64.dmg": {
-      "url": "https://github.com/KrisLee1/OriaSSH/releases/download/v1.0.0/OriaSSH_1.0.0_x64.dmg",
-      "size": 17992338,
-      "sha256": "313a467dc32503534b07c21c75954ef06c56251195a7a06a1c787103ef61a457"
+    "OriaSSH_2.0.0_x64.dmg": {
+      "url": "https://github.com/KrisLee1/OriaSSH/releases/download/v2.0.0/OriaSSH_2.0.0_x64.dmg",
+      "size": 21376528,
+      "sha256": "3d05db98929fa6ec44de165ee8aeb5d82cb76584b318dcadc5ec204739745b91"
     },
-    "OriaSSH_1.0.0_x64.zip": {
-      "url": "https://github.com/KrisLee1/OriaSSH/releases/download/v1.0.0/OriaSSH_1.0.0_x64.zip",
-      "size": 19467058,
-      "sha256": "1169cd4bc1d280c31fc78ee814bd32ce65ad0e36c0935422bf4ebc53e7ae00aa"
+    "OriaSSH_2.0.0_x64.zip": {
+      "url": "https://github.com/KrisLee1/OriaSSH/releases/download/v2.0.0/OriaSSH_2.0.0_x64.zip",
+      "size": 22871598,
+      "sha256": "d47cbf8a7fe27e61ae311ffe9888d9de17fdafb3dbdaa358f0e9e7dbb6b3bf3d"
     }
   }
 }

@@ -120,5 +120,10 @@
   "discoveredSize": "Erfasste Größe",
   "scanningPath": "Scanpfad",
   "elapsed": "Vergangen",
-  "clearFilters": "Filter zurücksetzen"
+  "clearFilters": "Filter zurücksetzen",
+  "delete": "Löschen",
+  "permanentDelete": "Remote-Element und Inhalt dauerhaft löschen? Dies ist unwiderruflich.",
+  "deleting": "Wird gelöscht",
+  "deleteProgress": "Gelöscht: {{deleted}} · Gefunden: {{discovered}}",
+  "deleteStopping": "Löschen wird beendet…"
 }

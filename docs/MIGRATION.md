@@ -103,8 +103,14 @@ VNC 预览参照同一提交的 `src/features/vnc/VncHeader.tsx`、`VncDesktop.t
 
 ## OriaSSH 1.0 连接图
 
-官网画布取自 [OriaSSH v1.0.0](https://github.com/KrisLee1/OriaSSH/tree/b6025a624d93cc13415416107a812871c5af5624)。`src/App.tsx`、`src/features/commands/preset-commands.tsx`、`src/features/tunnels/`、八语言资源、图标与桌面样式从固定提交提取。界面演示版本为 1.0，发布清单另取 GitHub Release。
+官网画布取自 [OriaSSH v1.0.0](https://github.com/KrisLee1/OriaSSH/tree/b6025a624d93cc13415416107a812871c5af5624)。`src/App.tsx`、`src/features/commands/preset-commands.tsx`、`src/features/tunnels/`、八语言资源、图标与桌面样式从固定提交提取。这是 1.0 演示的历史基线。
 
 在已按对应锁文件安装依赖的源仓库旁执行 `node scripts/oria-ssh-demo/build.mjs /path/to/OriaSSH`。脚本在临时目录读取固定提交，打包原版 React Flow、Base UI、主机与服务卡、日志窗口和 SVG 连线动画。网站适配代码在同目录，负责导览定位、示例快照、内存偏好与其他演示章节的入口。生成文件位于 `public/products/oria-ssh/workspace/`；常规 Next.js 构建直接使用这些静态文件。沙盒采用独立来源，连接策略为 `connect-src 'none'`，表单仅触发内存操作。
 
 OriaSSH 适用 GPL-3.0-only。分发文件包括项目许可证、依赖许可清单、原图标出处及相应许可原文。画布沿用上游图标，网站终端与文件端点标签参照同一修订的 `terminal-targets.tsx`、`file-workspace.tsx` 和 `HostIcon`。
+
+## OriaSSH 2.0 Agent CLI
+
+当前构建固定到 OriaSSH 标签 `v2.0.0` 的提交 `22d7fc20f4f74b5f09820955b819f51781cb6261`。运行上节的构建命令可从只读仓库重新生成原版画布、Agent 活动、项目审批、设置与主题界面。源码摘要记录在 [迁移清单](migration-sources.json)。资源和依赖的许可随工作区一同分发。
+
+`agent-stories.ts` 的命令按该版本的 `src-tauri/src/agent_cli_commands.rs` 编排。功能卡选中后，预览窗口挂载该标签的桌面组件，窗口下方显示任务、当前进度和可展开的命令回执。首屏轮播使用同一命令时间线与沙盒；首次载入时的八语言浅深色占位图来自共享终端示例，存于 `public/products/oria-ssh/hero/`。`agent-terminal.js` 按 `terminal/editor.sh` 的提示符协议向 xterm 发送样例数据，`agent-files.js` 为文件面板与传输队列提供内存快照，`vnc-fixture.js` 将本地壁纸转换为查看器接收的帧缓冲。项目目录授权、覆盖、删除、配对与主机访问均由访客在桌面审批组件中决定。VNC 按两次打开服务的顺序加入标签，沿用桌面的顶栏显隐、标签切换与关闭行为。

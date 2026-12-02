@@ -19,8 +19,10 @@ import {
 } from "./native-terminal/saved-commands";
 import { TerminalTargets } from "./native-terminal/terminal-targets";
 import type {TerminalScene} from "./native-terminal/walkthrough-steps";
+import labels from "./locales/v2.json";
 import { SampleSession } from "./native-terminal/sample-session";
 import {Modal, ModalActions} from "./native-terminal/library-dialog";
+import {ContextMenu} from "@base-ui/react/context-menu";
 import {Dialog} from "@base-ui/react/dialog";
 import {SplitWalkthrough} from "./native-terminal/split-walkthrough";
 import {SplitPanels} from "./native-terminal/split-panels";
@@ -43,7 +45,7 @@ type Props = {
   open: boolean;
   onClose: () => void;
   standalone?: boolean;
-  scene?: TerminalScene | "split";
+  scene?: TerminalScene | "split" | "shared";
   initialDock?: "bottom" | "right";
 };
 
@@ -69,7 +71,8 @@ function Workspace({
     ? [{id: "local", local: true, example: true}, {id: "ssh", local: false, example: true}]
     : [{id: "ssh", local: false, example: true}];
   const [sessions, setSessions] = useState(samples);
-  const [active, setActive] = useState(samples[0].id);
+  const [active, setActive] = useState(scene === "shared" ? "ssh" : samples[0].id);
+  const [agentOwns, setAgentOwns] = useState(true);
   const counter = useRef(0);
   const initialGroups = (items: Session[]) => reconcileGroups([], items.map(item => item.id));
   const demoTarget = sessions.find(s => s.local) ?? sessions[0];
@@ -89,11 +92,12 @@ function Workspace({
     const restored = reconcileGroups(groups, items.map(item => item.id));
     const detached = source ? movePane(movePane(restored, source.id, "tabs", ""), target.id, "tabs", "") : restored;
     setGroups(combine && source ? movePane(detached, source.id, {scope: "pane", target: target.id, side: "right"}, "example") : detached);
-    setActive(target.id);
+    setActive(scene === "shared" && source ? source.id : target.id);
     setDemoPreview(null);
   }
   if (previousScene !== scene) {
     setPreviousScene(scene);
+    setAgentOwns(true);
     prepareScene(scene === "split");
   }
   const selectedGroup = groups.find(group => paneKeys(group.tree).includes(active));
@@ -195,7 +199,9 @@ function Workspace({
                   const grouped = typeof group.tree !== "string";
                   const identity = grouped ? (session.local ? "zsh" : host.name) + " · " + endpoint(session) : endpoint(session);
                   const drop = preview?.drop;
-                  const walkthrough = (session.example || !sessions.some(s => s.example) && session === demoTarget) && scene !== "split" ? scene : undefined;
+                  const walkthrough = (session.example || !sessions.some(s => s.example) && session === demoTarget) && scene !== "split" && scene !== "shared" ? scene : undefined;
+                  const surface = <SampleSession key={scene === "shared" ? "shared" : walkthrough} agent={scene === "shared" && id === "ssh" && agentOwns ? labels[locale].draft : undefined} target={session.local ? "local" : "ssh"} scene={walkthrough}
+                      example={session.example} visible={open && selectedGroup.tab === group.tab} notice={terminalUpdateCopy[locale].sample}/>;
                   return <section className={"terminal-session-panel" + (grouped ? " themed-surface workspace-pane-card" : "")}
                     data-terminal-pane={id} data-split-target={id === demoTarget?.id || undefined} data-grouped={grouped} data-active={active === id}
                     data-drop={drop && drop !== "tabs" && drop.scope === "pane" && drop.target === id ? drop.side : undefined}
@@ -207,10 +213,17 @@ function Workspace({
                         <span className="terminal-tab-indicator" data-tone="success" aria-hidden="true"/>
                       </>}
                       <code title={identity}>{identity}</code><span className="sr-only" role="status">{t("phase.running")}</span>
+                      {scene === "shared" && id === "ssh" && agentOwns && <Button type="button" size="xs" variant="ghost" className="max-w-[60%]" title={labels[locale].takeover.replace("{{name}}","Codex")} onClick={() => setAgentOwns(false)}>
+                        {labels[locale].takeover.replace("{{name}}","Codex")}
+                      </Button>}
                       {grouped && closeButton([id], t("closeTab") + " " + label(session))}
                     </div>
-                    <SampleSession key={walkthrough} target={session.local ? "local" : "ssh"} scene={walkthrough}
-                      example={session.example} visible={open && selectedGroup.tab === group.tab} notice={terminalUpdateCopy[locale].sample}/>
+                    {scene === "shared" && id === "ssh" ? <ContextMenu.Root onOpenChange={(open,details)=>{if(open && agentOwns)details.cancel()}}>
+                      <ContextMenu.Trigger className="min-h-0 flex-1">{surface}</ContextMenu.Trigger>
+                      <ContextMenu.Portal><ContextMenu.Positioner className="site-popup-positioner"><ContextMenu.Popup className="file-demo-context-menu floating-surface">
+                        <ContextMenu.Item onClick={()=>setAgentOwns(true)}>{labels[locale].delegate.replace("{{name}}","Codex")}</ContextMenu.Item>
+                      </ContextMenu.Popup></ContextMenu.Positioner></ContextMenu.Portal>
+                    </ContextMenu.Root> : surface}
                   </section>;
                 }}/>
             </div>
@@ -255,7 +268,7 @@ export function TerminalPreview(props: Props) {
   );
 }
 
-export function StandaloneTerminal({ locale, scene }: { locale: Locale; scene: TerminalScene | "split" }) {
+export function StandaloneTerminal({ locale, scene }: {locale: Locale; scene: TerminalScene | "split" | "shared" }) {
   const [open, setOpen] = useState(true);
   const [previousScene, setPreviousScene] = useState(scene);
   if (previousScene !== scene) { setPreviousScene(scene); setOpen(true); }

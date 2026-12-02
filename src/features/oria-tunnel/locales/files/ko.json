@@ -120,5 +120,10 @@
   "discoveredSize": "확인한 크기",
   "scanningPath": "확인 중인 경로",
   "elapsed": "경과 시간",
-  "clearFilters": "필터 지우기"
+  "clearFilters": "필터 지우기",
+  "delete": "삭제",
+  "permanentDelete": "원격 항목과 내용을 영구 삭제할까요? 되돌릴 수 없습니다.",
+  "deleting": "삭제 중",
+  "deleteProgress": "삭제 {{deleted}}개 · 발견 {{discovered}}개",
+  "deleteStopping": "삭제 중지 중…"
 }

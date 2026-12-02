@@ -3,7 +3,9 @@ import {MousePointer2} from 'lucide-react'
 import {createPortal} from 'react-dom'
 import './guide.css'
 import {useReactFlow} from '@xyflow/react'
-import {demoSignal} from './memory'
+import {projectReview} from './agent-fixture'
+import {closeReview} from '@/features/agent/project'
+import {demoSignal, emit} from './memory'
 
 const events = new EventTarget()
 let selected = 'map'
@@ -31,14 +33,14 @@ const lerp = (a,b,t) => a+(b-a)*t
 // Measure the visible cards in flow coordinates so manual pans and node moves carry into the tour.
 function destination(flow, scene) {
   const surface = document.querySelector('.react-flow')
-  const selectors = {map:'.react-flow__node .tunnel-card', hosts:lab, users:lab+' .card-heading', logs:lab, services:notebook, forwards:local+', '+notebook}
+  const selectors = {map:'.react-flow__node .tunnel-card', hosts:lab, staging:'[data-link-host="staging"]', edge:'[data-link-host="edge"]', users:lab+' .card-heading', logs:lab, services:notebook, forwards:local+', '+notebook}
   const cards = [...document.querySelectorAll(selectors[scene])]
   if (!surface || !cards.length) return
   const boxes = cards.map(card=>card.getBoundingClientRect())
   const first = flow.screenToFlowPosition({x:Math.min(...boxes.map(b=>b.left)), y:Math.min(...boxes.map(b=>b.top))})
   const last = flow.screenToFlowPosition({x:Math.max(...boxes.map(b=>b.right)), y:Math.max(...boxes.map(b=>b.bottom))})
   const width = surface.clientWidth, height = surface.clientHeight
-  const maxZoom = {map:1,hosts:1.25,users:1.55,logs:1.15,services:1.5,forwards:1.15}[scene]
+  const maxZoom = {map:1,staging:1.25,edge:1.25,hosts:1.25,users:1.55,logs:1.15,services:1.5,forwards:1.15}[scene]
   const zoom = Math.max(.2, Math.min(maxZoom, width*.92/(last.x-first.x), (height-128)/(last.y-first.y)))
   return {x:(width-(first.x+last.x)*zoom)/2, y:(height-32-(first.y+last.y)*zoom)/2, zoom}
 }
@@ -75,9 +77,12 @@ function notebookDrag() {
   }
 }
 
-export function WebsiteGuide({setLogHost}) {
+export function WebsiteGuide({setLogHost,setSettings}) {
   const flow = useReactFlow()
   const cursor = useRef(null)
+  const agentScene = new URLSearchParams(location.search).has('story')
+  const agentView = useRef(agentScene ? {cameraScene:'map'} : null)
+  const activityInitialized = useRef(false)
   useEffect(()=>{
     let camera = 0, clock = 0, elapsed = 0, previous = 0
     let drag, steps = [], openedMenu, initialized = false
@@ -144,14 +149,33 @@ export function WebsiteGuide({setLogHost}) {
       previous = 0
       if (!paused && steps.length) clock = requestAnimationFrame(tick)
     }
+    function openInitialActivity() {
+      if (activityInitialized.current) return
+      const trigger = document.querySelector('[data-agent-activity-entry]')
+      if (!trigger) return
+      activityInitialized.current = true
+      if (trigger.getAttribute('aria-expanded') !== 'true') trigger.click()
+    }
     function enter() {
+      if (agentView.current) {
+        openInitialActivity()
+        const target = destination(flow, agentView.current.cameraScene)
+        if (target) void flow.setViewport(target, {duration:0})
+        return
+      }
       stop()
       closeGuideMenu()
       window.dispatchEvent(new Event('website-dismiss-endpoint'))
       const scene = selected
       setLogHost(null)
       if (!flow.viewportInitialized || !document.querySelector(lab)?.getBoundingClientRect().width) return
-      const target = destination(flow,scene)
+      closeReview()
+      setSettings(null)
+      const trigger = document.querySelector('[data-agent-activity-entry]')
+      const agentScene = scene === 'activity' || scene === 'project'
+      projectReview(scene === 'project', emit)
+      if (trigger && agentScene !== (trigger.getAttribute('aria-expanded') === 'true')) trigger.click()
+      const target = destination(flow,agentScene ? 'map' : scene)
       if (!target) return
       const initial = flow.getViewport()
       const started = performance.now()
@@ -205,8 +229,33 @@ export function WebsiteGuide({setLogHost}) {
       enter()
     })
     ready.observe(document.getElementById('root'),{subtree:true,childList:true,attributes:true,attributeFilter:['d']})
+    let agentCamera=0
+    function showAgent(event) {
+      const {effect,story}=event.detail
+      let cameraScene='map'
+      if(story==='onboarding' && effect)cameraScene='staging'
+      if(['ports','proxy','config'].includes(story))cameraScene='edge'
+      if(['hosts','templates'].includes(story))cameraScene='hosts'
+      if(['notebook','service','deploy'].includes(story) || effect==='template')cameraScene='services'
+      // On create, React commits the new host or service after the bridge event.
+      cancelAnimationFrame(agentCamera)
+      let attempts=0
+      function focusResult(){
+        if(agentView.current?.cameraScene===cameraScene)return
+        const target=destination(flow,cameraScene)
+        if(!target){if(++attempts<20)agentCamera=requestAnimationFrame(focusResult);return}
+        agentView.current={cameraScene}
+        void flow.setViewport(target,{duration:reduced()?0:450})
+      }
+      agentCamera=requestAnimationFrame(focusResult)
+      setLogHost(null)
+      setSettings(effect==='theme'?'general':null)
+      openInitialActivity()
+    }
+    window.addEventListener('website-agent-view',showAgent)
     function interact(event) {
       if (!event.isTrusted) return
+      parent.postMessage({type:'oria-agent-interrupt'},'*')
       stop()
       // Leave an open credential menu available to the reader.
       openedMenu = null
@@ -218,12 +267,14 @@ export function WebsiteGuide({setLogHost}) {
     return ()=>{
       stop()
       ready.disconnect()
+      cancelAnimationFrame(agentCamera)
+      window.removeEventListener('website-agent-view',showAgent)
       events.removeEventListener('scene',enter)
       events.removeEventListener('interrupt',stop)
       events.removeEventListener('playback',playback)
       for (const name of ['pointerdown','keydown','wheel']) document.removeEventListener(name,interact,true)
     }
-  },[flow,setLogHost])
+  },[flow,setLogHost,setSettings])
   return createPortal(<span ref={cursor} className="website-cursor" hidden aria-hidden="true">
     <span className="walkthrough-pointer"><MousePointer2 size={21}/></span>
   </span>,document.body)

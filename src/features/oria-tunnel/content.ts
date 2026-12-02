@@ -1,9 +1,10 @@
+import words from './locales/v2.json'
 import {locales} from '@/i18n/config'
 import {localize} from '@/i18n/localize'
 const sourceContent = {
   en: {
-    metadata: 'Run commands in the terminal, transfer files over SFTP, and access remote desktops with VNC. Use the connection map to manage services and port forwarding on each host.',
     nav: [
+      {id:'agent',label:'Agent CLI'},
       {id: 'workspace', label: 'Connection map'},
       {id: 'terminal', label: 'Terminal'},
       {id: 'files', label: 'File transfer'},
@@ -25,8 +26,8 @@ const sourceContent = {
     },
   },
   'zh-CN': {
-    metadata: '在终端执行命令，用 SFTP 收发文件，通过 VNC 访问远程桌面。打开连接图，管理每台主机上的服务和端口转发。',
     nav: [
+      {id:'agent',label:'Agent CLI'},
       {id: 'workspace', label: '连接图'},
       {id: 'terminal', label: '智能终端'},
       {id: 'files', label: '文件传输'},
@@ -51,4 +52,4 @@ const sourceContent = {
 
 export type TunnelContent = (typeof tunnelContent)[keyof typeof tunnelContent]
 export type TunnelLocale = import('@/i18n/config').Locale
-export const tunnelContent = Object.fromEntries(locales.map(locale => [locale, localize(locale, sourceContent.en, sourceContent['zh-CN'])])) as Record<TunnelLocale, typeof sourceContent.en>
+export const tunnelContent = Object.fromEntries(locales.map(locale => [locale, {...localize(locale, sourceContent.en, sourceContent['zh-CN']),metadata:words[locale].intro}])) as Record<TunnelLocale, typeof sourceContent.en & {metadata:string}>

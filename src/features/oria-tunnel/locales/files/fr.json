@@ -120,5 +120,10 @@
   "discoveredSize": "Taille recensée",
   "scanningPath": "Chemin analysé",
   "elapsed": "Temps écoulé",
-  "clearFilters": "Effacer les filtres"
+  "clearFilters": "Effacer les filtres",
+  "delete": "Supprimer",
+  "permanentDelete": "Supprimer définitivement cet élément distant et son contenu ? Cette action est irréversible.",
+  "deleting": "Suppression en cours",
+  "deleteProgress": "Éléments supprimés : {{deleted}} · Trouvés : {{discovered}}",
+  "deleteStopping": "Arrêt de la suppression…"
 }

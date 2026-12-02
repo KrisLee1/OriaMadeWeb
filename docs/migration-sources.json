@@ -2995,5 +2995,36 @@
       "public/locales/ru/files.json": "f4304a6db4de052784071fa0c4e85468879301f35c61bf02f78e7a44663bc791",
       "public/locales/ru/tunnel.json": "40117112b4e10979257623cf3d13a528ac9b212a0354f1bd6d4b0a44514ec970"
     }
+  },
+  "oriaSSH200": {
+    "source": "https://github.com/KrisLee1/OriaSSH",
+    "revision": "22d7fc20f4f74b5f09820955b819f51781cb6261",
+    "tag": "v2.0.0",
+    "license": "GPL-3.0-only",
+    "files": {
+      "docs/releases/v2.0.0.md": "7e1279c348120a5c7b057b826ba96655f5bad8311173455e94f01e743b6bd505",
+      "src/App.tsx": "878f86c887676da3b7e6f49488e0bbab99352def39da74c1f010b69c8a4bf80c",
+      "src/features/agent/access.tsx": "fa341f7ef9f11bcce2092dff7d872f35e00230e940a859f8d9974c11c18ade5f",
+      "src/features/agent/project.tsx": "22013f0091ec3635ba03d93b22a01a0a91a4c0637a23d3d3c7b3178d88451070",
+      "src/features/agent/theme.ts": "ff5b31be1ff34330ac34eb4c67c927fa2cca98c3aba6888ad24e93f5ccc4e293",
+      "src/features/vnc/VncTabs.tsx": "360020469e882e430ee9211f788080685de742fb3b6f0b6e1bc615ad6188426b",
+      "src/features/vnc/VncHeader.tsx": "02254d162a176c296447655099d173cb8eeba1520d63cc5979676867b8011c70",
+      "src/features/files/transfer-item.tsx": "a14e43972acf2fb29061ab2b0cf22f431dd0deddbb1cfcc2058edf0916359b79",
+      "src/features/commands/service-templates.json": "4192319879aa6329d6465c1592b4275fac7819be63f84a4afabfcdc8b71a4952",
+      "src-tauri/src/agent_cli_commands.rs": "6873561f02225645b277b416ef0ff0389427d77e0b9785cf7c600513bfdb38b9",
+      "src-tauri/src/agent/permissions.rs": "95b6e4caec024bfa710772d43cb476c3de412d7a64a305e374793df21903d2a7",
+      "src/features/vnc/VncDesktop.tsx": "d65e72450a897cafb84c226cdfec2a4c09050332390b7ce3c825f978cf378896",
+      "src/features/vnc/VncWorkspaces.tsx": "c7c33953a2f5071326b740e9c42893f015cd43e79afb9a7514b20f3f28422625",
+      "src/features/vnc/desktop.css": "e3ab463ec3e733af68b9433869a961009d6ff5f1894a5a849b0b65887eee61dd",
+      "src/features/vnc/framebuffer.ts": "5beb3e4e2af54fe43dc1d514e51cbcacce9f3ec58e15c63d01551eb7ef0354d0",
+      "src/features/vnc/read-packet.ts": "1e2f288224f37218f4f34e21db50d4ecd185055601870f6255573281efd23298",
+      "src/features/files/file-workspace.tsx": "8f39fe280168b5c0f83e2d4848d101c683244eba3a120a60f599ff13fdabad24",
+      "src/features/files/transfer-queue.tsx": "280d046537ed0245b74f0af899569ebd09bf8136963e9962f86ec64ab0093964",
+      "src/features/terminal/terminal-workspace.tsx": "50744c6a514714e20594aac41c3b30a1b2c4a94d8863a8bd9e78a3822953924a",
+      "src/features/terminal/terminal-view.tsx": "88ae2b85552673541c62a490890c3589fdc3ac0ac72becc4e4f37c2dbd071f9f",
+      "src/features/commands/direct-service-templates.ts": "57507701b674951c15a871dbccfbe1d51315b81e7b2d553f1c453e5cf8fd5d12",
+      "src-tauri/src/terminal/editor.sh": "6cc188d0fbcf37c9705bcf749cac16bfc3b20ebbeac307ed37972fc28202f6f1",
+      "src-tauri/tauri.conf.json": "af1c45001124431198a7219f754acbf1c6a210f29275a047a219af9029a942f0"
+    }
   }
 }

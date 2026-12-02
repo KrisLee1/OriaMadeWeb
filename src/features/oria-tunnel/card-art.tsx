@@ -1,4 +1,4 @@
-import {ArrowLeft, ArrowRight, Check, ChevronRight, Clipboard, CalendarDays, Code2, Database, FileKey, FileText, Fingerprint, Folder, MousePointer2, KeyRound, Laptop, LockKeyhole, Monitor, Network, Server, SquareTerminal, UsersRound} from 'lucide-react'
+import {BotMessageSquare, FolderKey, ArrowLeft, ArrowRight, Check, ChevronRight, Clipboard, CalendarDays, Code2, Database, FileKey, FileText, Fingerprint, Folder, MousePointer2, KeyRound, Laptop, LockKeyhole, Monitor, Network, Server, SquareTerminal, UsersRound} from 'lucide-react'
 
 function Keys({keys}: {keys: string[]}) {
   return <span className="art-keys">{keys.map(key => <kbd key={key}>{key}</kbd>)}</span>
@@ -10,6 +10,15 @@ function Panes({stack = false}: {stack?: boolean}) {
 
 function Illustration({scene}: {scene: string}) {
   switch (scene) {
+    case 'theme': return <><i className="agent-art-color" style={{background:'#142533'}}/><i className="agent-art-color" style={{background:'#1d3445'}}/><i className="agent-art-color" style={{background:'#80c9d5'}}/></>
+    case 'onboarding': return <><Server/><code>staging</code></>
+    case 'templates': return <><Database/><code>:8888</code></>
+    case 'ports': return <><code>:18080</code><ArrowLeft/><code>:8080</code></>
+    case 'notebook': return <><Laptop/><ArrowRight/><Database/></>
+    case 'deploy': return <><Folder/><ArrowRight/><Server/></>
+    case 'activity': return <><BotMessageSquare/><i className="art-route"/><Server/></>
+    case 'project': return <><FolderKey/><code>~/workspace</code></>
+    case 'shared': return <><BotMessageSquare/><ArrowRight/><SquareTerminal/></>
     case 'map': case 'trust': return <><Laptop/><i className="art-route"/>{scene === 'trust' ? <Fingerprint/> : <Network/>}<i className="art-route"/><Server/></>
     case 'forwards': return <><code>:18888</code><ArrowRight/><code>:8888</code></>
     case 'users': return <><UsersRound/><i className="art-route"/><KeyRound/></>

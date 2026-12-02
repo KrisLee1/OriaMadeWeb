@@ -4,6 +4,8 @@ import {Reveal} from '@/components/ui/reveal'
 import {FeatureTour} from './feature-tour'
 import type {Locale} from '@/i18n/config'
 import {VncDesktopDemo, vncScenes} from './vnc-desktop-demo'
+import {v2DemoCopy} from './v2-demo-copy'
+import labels from './locales/v2.json'
 import {vncUpdateCopy} from './vnc-update-copy'
 
 
@@ -15,7 +17,7 @@ export function TunnelVncUpdate({locale}: {locale: Locale}) {
         <h2 id="vnc-title">{copy.title}</h2>
         <p>{copy.intro}</p>
       </header>
-      <FeatureTour features={copy.details} scenes={vncScenes}>
+      <FeatureTour agent={{locale,stories:{desktop:'vnc',files:'transfer',terminal:'directory'}}} features={[{title:labels[locale].vnc,description:v2DemoCopy[locale].vnc},...copy.details.slice(1)]} scenes={vncScenes}>
         {index => <VncDesktopDemo locale={locale} copy={copy.demo} scene={vncScenes[index]}/>}
       </FeatureTour>
     </Reveal>

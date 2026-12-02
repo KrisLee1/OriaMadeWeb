@@ -53,7 +53,7 @@ OriaTheme 是全站唯一持久主题状态源。44 个 OriaTheme 预设与迁�
 
 `/oria-ssh` 和本地化子路径是产品的正式入口。Next.js 在语言重写前将旧产品前缀永久重定向到新前缀，并保留下载子路径和查询参数。
 
-`workspace-tour.tsx` 在 FeatureTour 内加载具有独立来源的沙盒 iframe。画布使用 OriaSSH 的 React Flow 节点、服务、端点浮卡、日志及 WirePower/WireLight。Tauri 模块在构建时全部替换为内存适配器。示例画布和实际下载清单独立维护。父页仅与所属 iframe 同步主题、导览与模拟状态，终端、文件和 VNC 入口定位到对应官网章节。重建方式与固定来源见 [迁移说明](MIGRATION.md#oriassh-10-连接图)。
+`workspace-tour.tsx` 在 FeatureTour 内加载具有独立来源的沙盒 iframe。画布使用 OriaSSH 的 React Flow 节点、服务、端点浮卡、日志及 WirePower/WireLight。Tauri 模块在构建时全部替换为内存适配器。示例画布和实际下载清单独立维护。首屏的 `AgentWorkbench` 在同一沙盒运行 2.0 的画布、Agent 活动、审批、终端、文件工作区与 VNC 查看器。每条命令提交后更新内存状态，需要审批的命令在访客决定后返回结果。父页只从当前 iframe 接收审批结果。独立功能近景的入口定位到对应官网章节。重建方式与固定来源见 [迁移说明](MIGRATION.md#oriassh-20-agent-cli)。
 
 ## 顶栏与下载
 

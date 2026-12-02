@@ -3,6 +3,7 @@
 // Native OriaTunnel file panel composition, adapted for isolated website sample state.
 // GPL-3.0-only; all source fingerprints are recorded in docs/migration-sources.json.
 import {useEffect,useRef,useState,type CSSProperties} from 'react'
+import {Button} from '@/components/ui/button'
 import {PanelWalkthrough} from './panel-walkthrough'
 import {Popover} from '@base-ui/react/popover'
 import {Dialog} from '@base-ui/react/dialog'
@@ -47,7 +48,23 @@ const previewPath = 'local:/Projects/demo/README.md'
 
 export function FileWorkspaceDemo({locale,onClose,scene,showNotice=true,initialLayout='auto'}:{locale:Locale;showNotice?:boolean;initialLayout?:'auto'|'split';onClose?:()=>void;scene?:FileScene}) {
  const copy=getFileDemoCopy(locale),notice=fileUpdateCopy[locale].demoNotice
- const [source,setSource]=useState('local'),[target,setTarget]=useState('dev-workspace'),[layout,setLayout]=useState<string>(initialLayout),[tasks,setTasks]=useState(sampleTransfers),[preview,setPreview]=useState<(DemoFile&{key:string})|null>(null),[documents,setDocuments]=useState<Record<string,string>>({}),[announcement,setAnnouncement]=useState(''),[dock,setDock]=useState('bottom'),[maximized,setMaximized]=useState(false),[collapsed,setCollapsed]=useState(false),[ratio,setRatio]=useState(2),[browserRatio,setBrowserRatio]=useState(70),[paneRatio,setPaneRatio]=useState(50)
+ const [source,setSource]=useState('local'),[target,setTarget]=useState('dev-workspace'),[layout,setLayout]=useState<string>(initialLayout),[tasks,setTasks]=useState<DemoTransfer[]>(sampleTransfers),[preview,setPreview]=useState<(DemoFile&{key:string})|null>(null),[documents,setDocuments]=useState<Record<string,string>>({}),[announcement,setAnnouncement]=useState(''),[dock,setDock]=useState('bottom'),[maximized,setMaximized]=useState(false),[collapsed,setCollapsed]=useState(false),[ratio,setRatio]=useState(2),[browserRatio,setBrowserRatio]=useState(70),[paneRatio,setPaneRatio]=useState(50)
+ const [deleted,setDeleted]=useState<ReadonlySet<string>>(new Set())
+ const [remove,setRemove]=useState<{host:string;path:string;files:DemoFile[]}|null>(null)
+ const requestDelete=(host:string,path:string,files:DemoFile[])=>setRemove({host,path,files})
+ function queueDelete() {
+  if(!remove)return
+  const {host,path,files}=remove
+  function visit(file:DemoFile,parent:string):string[] {
+   const name=parent+'/'+file.name
+   return [...(file.children??[]).flatMap(child=>visit(child,name)),name]
+  }
+  const paths=files.flatMap(file=>visit(file,path)).filter(name=>!deleted.has(host+':'+name))
+  const id=nextTaskId.current++
+  if(paths.length) setTasks(previous=>[{id,name:files.map(f=>f.name).join(', '),source:host,target:host,
+    direction:'delete',phase:'deleting',folder:!!files[0].folder,percent:0,deletion:{paths,deleted:0}},...previous])
+  setRemove(null)
+ }
  const [layoutMenu,setLayoutMenu]=useState(false)
  const automaticMenu=useRef(false)
  const [previousScene,setPreviousScene]=useState<FileScene>()
@@ -71,6 +88,23 @@ export function FileWorkspaceDemo({locale,onClose,scene,showNotice=true,initialL
  const split=(value:number)=>`minmax(0,${value}fr) 8px minmax(0,${100-value}fr)`
  const label=(host:string)=>host==='local'?copy.local:host
  const nextTaskId=useRef(Math.max(...sampleTransfers.map(task=>task.id))+1)
+ useEffect(()=>{
+  const pending=tasks.filter(t=>t.deletion && t.phase==='deleting')
+  if(!pending.length)return
+  const timer=window.setTimeout(()=>{
+   setDeleted(previous=>{
+    const next=new Set(previous)
+    for(const t of pending) next.add(t.source+':'+t.deletion!.paths[t.deletion!.deleted])
+    return next
+   })
+   setTasks(previous=>previous.map(t=>{
+    if(!pending.includes(t)||!t.deletion)return t
+    const count=t.deletion.deleted+1
+    return {...t,phase:count===t.deletion.paths.length?'completed':'deleting',deletion:{...t.deletion,deleted:count}}
+   }))
+  },1200)
+  return ()=>window.clearTimeout(timer)
+ },[tasks])
  const playbackTask=useRef<number|null>(null)
  const transfer=(files:DemoFile[],path:string,reverse=false,destination?:string,sampleDrop=false)=>{
   const from=reverse?target:source,to=reverse?source:target,direction=source==='local'?(reverse?'download':'upload'):'remoteTransfer'
@@ -131,15 +165,22 @@ export function FileWorkspaceDemo({locale,onClose,scene,showNotice=true,initialL
     onClose={()=>setInlinePreview(false)} onSave={value=>setDocuments(current=>({...current,[previewPath]:value}))}/>}
    {!collapsed&&!inlinePreview&&<div className="files-body" style={{[outerVertical?'gridTemplateRows':'gridTemplateColumns']:split(browserRatio)} as CSSProperties}>
     <div className="file-demo-browser" style={{[innerVertical?'gridTemplateRows':'gridTemplateColumns']:split(paneRatio)} as CSSProperties}>
-     <FileDemoPane dateScene={scene==='dates'} key={scene} drag={drag} locale={locale} side="source" copy={copy} target={source} onTarget={setSource} remoteTransfer={source!=='local'} onTransfer={(files,path)=>transfer(files,path)} onPreview={(file,key)=>setPreview({...file,key,content:documents[key]??file.content})}/>
+     <FileDemoPane deleted={deleted} onDelete={requestDelete} dateScene={scene==='dates'} key={scene} drag={drag} locale={locale} side="source" copy={copy} target={source} onTarget={setSource} remoteTransfer={source!=='local'} onTransfer={(files,path)=>transfer(files,path)} onPreview={(file,key)=>setPreview({...file,key,content:documents[key]??file.content})}/>
      <FileDemoSeparator label={copy.resize} vertical={!innerVertical} value={paneRatio} onChange={setPaneRatio}/>
-     <FileDemoPane dateScene={scene==='dates'} drag={drag} key={(scene??'')+'-target'} locale={locale} side="target" copy={copy} target={target} onTarget={setTarget} remoteTransfer={source!=='local'} onTransfer={(files,path)=>transfer(files,path,true)} onPreview={(file,key)=>setPreview({...file,key,content:documents[key]??file.content})}/>
+     <FileDemoPane deleted={deleted} onDelete={requestDelete} dateScene={scene==='dates'} drag={drag} key={(scene??'')+'-target'} locale={locale} side="target" copy={copy} target={target} onTarget={setTarget} remoteTransfer={source!=='local'} onTransfer={(files,path)=>transfer(files,path,true)} onPreview={(file,key)=>setPreview({...file,key,content:documents[key]??file.content})}/>
     </div>
     <FileDemoSeparator label={copy.resizeQueue} vertical={!outerVertical} value={browserRatio} onChange={setBrowserRatio}/>
-    <FileDemoQueue locale={locale} dateScene={scene==='dates'} key={scene} showBatch={scene === 'queue'} copy={copy} tasks={tasks} onAction={action} onClear={id=>setTasks(current=>current.filter(task=>id?task.id!==id:!['completed','cancelled'].includes(task.phase)))}/>
+    <FileDemoQueue locale={locale} dateScene={scene==='dates'} key={scene} showBatch={scene === 'queue'} copy={copy} tasks={tasks} onAction={action} onClear={id=>setTasks(current=>current.filter(task=>id!==undefined?task.id!==id:!['completed','cancelled'].includes(task.phase)))}/>
    </div>}
   </div>
   {showNotice && <p className="file-demo-disclosure">{notice}</p>}<span className="sr-only" role="status">{announcement}</span>
+  {remove&&<Dialog.Root open onOpenChange={value=>{if(!value)setRemove(null)}}>
+    <Dialog.Portal><Dialog.Backdrop className="file-preview-backdrop"/><Dialog.Popup className="file-preview-popup floating-surface p-4">
+      <Dialog.Title>{copy.delete}</Dialog.Title><Dialog.Description>{copy.permanentDelete}</Dialog.Description>
+      <ul>{remove.files.map(file=><li key={file.name}><code>{remove.path}/{file.name}</code></li>)}</ul>
+      <div className="flex justify-end gap-2"><Button type="button" variant="ghost" onClick={()=>setRemove(null)}>{copy.cancel}</Button><Button type="button" variant="destructive" onClick={queueDelete}>{copy.delete}</Button></div>
+    </Dialog.Popup></Dialog.Portal>
+  </Dialog.Root>}
   {preview&&<FilePreview key={preview.key} copy={copy} notice={notice} file={preview} onClose={()=>setPreview(null)} onSave={value=>setDocuments(current=>({...current,[preview.key]:value}))}/>}
  </div>
 }

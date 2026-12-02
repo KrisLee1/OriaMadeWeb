@@ -14,3 +14,25 @@
 @media (prefers-reduced-motion: no-preference) {
   .react-flow__edge[data-id="web"] { transition: opacity 320ms ease; }
 }
+
+/* The desktop normally has more room. Keep duplicate approval notifications
+   clear of the active review dialog in the embedded viewport. */
+body:has(.business-modal-footer) .toast:has(.agent-request-heading) {
+  visibility: hidden;
+}
+
+.vnc-floating-header .header-center .vnc-tab-list {
+  --tab-strip-radius: var(--oria-radius-xl);
+  --tab-strip-inset: 2px;
+  border-radius: var(--tab-strip-radius);
+  padding: var(--tab-strip-inset);
+}
+.vnc-floating-header .vnc-tab-list .terminal-tab-entry {
+  border-radius: max(0px, calc(var(--tab-strip-radius) - var(--tab-strip-inset)));
+  overflow: hidden;
+}
+.vnc-floating-header .vnc-tab-list .terminal-tab-entry > button:not(:focus-visible) {
+  border: 0;
+  box-shadow: none;
+  outline: none;
+}

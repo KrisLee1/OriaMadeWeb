@@ -40,6 +40,7 @@ function CommandBlock({
   const [folded, setFolded] = useState(false);
   const [limited, setLimited] = useState(false);
   const manual = useRef(false);
+  const readingPosition = useRef(0);
   const output = useRef<HTMLPreElement>(null);
   useLayoutEffect(() => {
     const pre = output.current,
@@ -60,6 +61,9 @@ function CommandBlock({
     observer.observe(pane);
     return () => observer.disconnect();
   }, [older, folded]);
+  useLayoutEffect(() => {
+    if (limited && output.current) output.current.scrollTop = readingPosition.current;
+  }, [limited, folded]);
   return (
     <section className="shell-block" data-copy-example={block.command === "ls" || undefined} data-output-folded={limited || undefined}>
       <div className="shell-sticky">
@@ -70,9 +74,10 @@ function CommandBlock({
           copy={copy}
           focus={focus}
           commandFolded={folded}
-          toggleCommand={() => setFolded((value) => !value)}
+          toggleCommand={() => { if (limited && output.current) readingPosition.current = output.current.scrollTop; setFolded((value) => !value); }}
           limited={limited}
           toggleOutput={() => {
+            if (limited && output.current) readingPosition.current = output.current.scrollTop;
             manual.current = true;
             setLimited((value) => !value);
           }}
@@ -89,6 +94,7 @@ function CommandBlock({
 }
 
 type SessionProps = {
+  agent?: string;
   target: "local" | "ssh";
   example: boolean;
   visible: boolean;
@@ -102,7 +108,7 @@ export function SampleSession(props: SessionProps) {
   </TerminalWalkthrough> : <SessionSurface {...props}/>;
 }
 
-function SessionSurface({target, example, visible, notice, scene, guided}: SessionProps & {guided?: boolean}) {
+function SessionSurface({agent,target, example, visible, notice, scene, guided}: SessionProps & {guided?: boolean}) {
   const guide = useWalkthrough();
   const home = homeFor[target];
   const workspace = home + "/workspace";
@@ -118,7 +124,13 @@ function SessionSurface({target, example, visible, notice, scene, guided}: Sessi
     if (scene === "library" || scene === "multiline") return [block(0, home, "cd workspace")];
     return example ? [block(0, home, "cd workspace"), block(1, workspace, "ls", projectFiles.join("  "))] : [];
   });
-  const initialLine = guided ? "" : scene === "completion" ? "pw" : scene === "library" ? "files" : scene === "multiline" ? "pwd\nls" : "";
+  const [draftReviewed, setDraftReviewed] = useState(false);
+  const [previousAgent,setPreviousAgent] = useState(agent);
+  if(previousAgent!==agent) {
+    setPreviousAgent(agent);
+    setDraftReviewed(false);
+  }
+  const initialLine = agent ? "ls -1" : guided ? "" : scene === "completion" ? "pw" : scene === "library" ? "files" : scene === "multiline" ? "pwd\nls" : "";
   const [copyError, setCopyError] = useState(false);
   const input = useRef<HTMLTextAreaElement>(null);
   const transcript = useRef<HTMLDivElement>(null);
@@ -177,6 +189,7 @@ function SessionSurface({target, example, visible, notice, scene, guided}: Sessi
     [home, cwd],
   );
   function submit(line: string) {
+    if (agent) setDraftReviewed(true);
     const command = line.trim();
     if (!command) return;
     let location = cwd;
@@ -260,7 +273,11 @@ function SessionSurface({target, example, visible, notice, scene, guided}: Sessi
                 })}
               />
               <CommandEditor
+                key={agent ? "agent" : "owner"}
                 initialLine={initialLine}
+                agentDraft={agent && !draftReviewed ? agent : undefined}
+                observing={!!agent && draftReviewed}
+                clearDraft={() => setDraftReviewed(true)}
                 query={query}
                 history={[
                   ...new Set(blocks.map((block) => block.command).reverse()),
