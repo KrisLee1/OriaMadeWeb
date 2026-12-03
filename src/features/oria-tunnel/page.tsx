@@ -3,6 +3,7 @@ import type {CSSProperties} from 'react'
 import {TunnelDownloadButton} from './download-button'
 import {CardArt} from './card-art'
 import {AgentHero,AgentWorkbench} from './agent-workbench'
+import {tunnelRelease} from './release'
 import words from './locales/v2.json'
 import {Reveal} from '@/components/ui/reveal'
 import {tunnelContent, type TunnelLocale} from './content'
@@ -15,10 +16,11 @@ const trustScenes = ['trust', 'credentials', 'export']
 
 export function TunnelPage({locale}: {locale: TunnelLocale}) {
   const c = tunnelContent[locale]
+  const version = tunnelRelease.version.slice(1).replace(/\.0$/, '')
   return <main className="tunnel-main tunnel-product-page">
     <header className="ssh-product-hero" aria-labelledby="ssh-hero-title">
       <div className="ssh-hero-copy">
-        <p className="ssh-hero-version"><img src="/products/oria-tunnel/logo.svg" width="31" height="31" alt=""/>OriaSSH 2.0</p>
+        <p className="ssh-hero-version"><img src="/products/oria-tunnel/logo.svg" width="31" height="31" alt=""/>OriaSSH {version}</p>
         <h1 id="ssh-hero-title">{words[locale].heroTitle}</h1>
         <p className="ssh-hero-intro">{words[locale].heroIntro}</p>
         <div className="ssh-hero-actions"><TunnelDownloadButton locale={locale}/>

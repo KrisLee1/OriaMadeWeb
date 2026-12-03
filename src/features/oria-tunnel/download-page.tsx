@@ -47,6 +47,7 @@ export function TunnelDownloadPage({locale}: {locale: Locale}) {
     </section>
     <Reveal as="section" id="release-notes" className="tunnel-download-resources" aria-labelledby="release-title">
       <h2 id="release-title">{c.releaseNotes}</h2>
+      <p className="tunnel-release-summary">{c.releaseSummary}</p>
       <div>
         <a className="tunnel-card" href={tunnelRelease.releaseUrl}>{tunnelRelease.version} · {c.releaseNotes}<ArrowUpRight size={15}/></a>
         <a className="tunnel-card" href="https://github.com/KrisLee1/OriaSSH/releases">{c.previousReleases}<ArrowUpRight size={15}/></a>

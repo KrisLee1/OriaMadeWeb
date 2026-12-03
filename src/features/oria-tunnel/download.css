@@ -35,6 +35,8 @@
 .tunnel-install-note h4 { font-size: 13px; }
 .tunnel-install-note p { margin-top: 6px; }
 .tunnel-download-resources { margin-top: 42px; }
+.tunnel-download-resources h2 { margin-bottom: 12px; }
+.tunnel-release-summary { max-width: 70ch; margin: 0 0 24px; color: var(--oria-color-muted-fg); font-size: 14px; line-height: 1.7; }
 .tunnel-download-resources div { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--tunnel-gutter); }
 .tunnel-download-resources a { justify-content: space-between; padding: 16px var(--tunnel-card-inset); font-weight: 550; }
 .tunnel-download-resources a svg { flex-shrink: 0; color: var(--oria-color-muted-fg); }

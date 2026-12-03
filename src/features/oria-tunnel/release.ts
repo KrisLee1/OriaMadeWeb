@@ -2,10 +2,10 @@ import release from './release-assets.json'
 
 export const tunnelRelease = release
 export const installers = [
-  {id:'mac-arm64',os:'macos',label:'macOS · Apple Silicon',architecture:'Apple Silicon',file:'OriaSSH_2.0.0_aarch64.dmg'},
-  {id:'mac-x64',os:'macos',label:'macOS · Intel',architecture:'Intel',file:'OriaSSH_2.0.0_x64.dmg'},
-  {id:'windows-x64',os:'windows',label:'Windows · x64',architecture:'x64',file:'OriaSSH_2.0.0_x64-setup.exe'},
-  {id:'windows-arm64',os:'windows',label:'Windows · ARM64',architecture:'ARM64',file:'OriaSSH_2.0.0_arm64-setup.exe'},
+  {id:'mac-arm64',os:'macos',label:'macOS · Apple Silicon',architecture:'Apple Silicon',file:'OriaSSH_2.1.0_aarch64.dmg'},
+  {id:'mac-x64',os:'macos',label:'macOS · Intel',architecture:'Intel',file:'OriaSSH_2.1.0_x64.dmg'},
+  {id:'windows-x64',os:'windows',label:'Windows · x64',architecture:'x64',file:'OriaSSH_2.1.0_x64-setup.exe'},
+  {id:'windows-arm64',os:'windows',label:'Windows · ARM64',architecture:'ARM64',file:'OriaSSH_2.1.0_arm64-setup.exe'},
 ] as const
 export type Installer = typeof installers[number]
 export type PlatformInfo = {

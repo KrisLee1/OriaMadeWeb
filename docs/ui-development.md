@@ -40,7 +40,7 @@
 
 弹层由 Positioner 管理：顶栏 60、移动导航 90、Select/Menu 120。公共弹层通过 `.floating-surface` 使用当前主题的浮层色、透明度、模糊与饱和度；减少透明度时使用实色。公共选择弹层必须使用 `site-popup-positioner`，不能低于顶栏。主题与语言菜单在按钮下方展开。菜单、首屏和滚动入场支持减少动态效果；滚动动画同时检查 animation-timeline 与 animation-range。
 
-下载页 `/oria-ssh/download` 提供完整八语言。`release-assets.json` 保存 v1.0.0 的发布文件信息。下载页从清单中展示四个 DMG / EXE 安装包及大小；维护时须使用该版本真实值，不沿用旧版元数据。主按钮使用浏览器系统及可用架构信息；不足时定位相应平台选择区。不能把 macOS UA 中的 Intel 当作实际芯片。仅在用户点击时下载，不在页面加载时自动下载文件。
+下载页 `/oria-ssh/download` 提供完整八语言。`release-assets.json` 保存当前正式版的发布文件信息。下载页从清单中展示四个 DMG / EXE 安装包及大小；维护时须使用该版本真实值，不沿用旧版元数据。主按钮使用浏览器系统及可用架构信息；不足时定位相应平台选择区。不能把 macOS UA 中的 Intel 当作实际芯片。仅在用户点击时下载，不在页面加载时自动下载文件。
 
 Tunnel 的「状态演示」及列表分组统一使用公共 Base UI Select，不使用 HTML 原生 select。窗口外框与原生 surface 共同使用 radius-lg，按预览比例缩放，避免外框与内容的圆角不一致。
 
@@ -50,7 +50,7 @@ Tab 的内联 Dawn 壁纸使用 SVG xMidYMid slice 铺满预览，避免宽高�
 
 
 
-下载页按 macOS 和 Windows 并列展示架构选项与安装说明，窄屏使用单列。`#release-notes` 链接安装包对应的正式发布、完整发布归档、快速上手和首页的智能终端演示。
+下载页按 macOS 和 Windows 并列展示架构选项与安装说明，窄屏使用单列。`#release-notes` 由 `download-copy.ts` 提供八语言更新摘要，并链接正式发布、完整发布归档、快速上手和首页的 Agent CLI 演示。
 
 D 卡片地址行仅保留 Globe 浏览器入口，移除旧列表管理图标与 D 外链图标，底部不重复放置浏览器入口。更新区只展示原生 D 卡片与浏览器弹层，不显示画布背景、窗口边框、底部计数或附加说明；卡片最大宽度为 340px，高度随内容与缩放自动测量。
 

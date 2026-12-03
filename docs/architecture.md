@@ -59,7 +59,7 @@ OriaTheme 是全站唯一持久主题状态源。44 个 OriaTheme 预设与迁�
 
 首页、Theme 与 Tunnel 共用滚动材质状态，始终固定可见。顶栏页顶透明，滚动后成为主题悬浮层；产品导航内容仍归各模块。Positioner 层级高于顶栏和移动导航。品牌字由 BrandName 统一管理。
 
-`/oria-ssh/download` 使用静态清单，当前固定为 GitHub v1.0.0，不在访问时请求 latest。页面列出 Windows x64/ARM64 的 EXE 和 macOS Apple Silicon/Intel 的 DMG。系统和架构识别仅在浏览器本地选择链接，不上传设备信息；信息不足时进入平台选择区，不猜测 Mac 芯片。首页和顶栏提供八语言下载入口；页脚提供发布说明、历史版本和产品导航。
+`/oria-ssh/download` 使用 `release-assets.json` 固定到已核验的 GitHub Release，不在访问时请求 latest。页面列出 Windows x64/ARM64 的 EXE 和 macOS Apple Silicon/Intel 的 DMG。系统和架构识别仅在浏览器本地选择链接，不上传设备信息；信息不足时进入平台选择区，不猜测 Mac 芯片。首页和顶栏提供八语言下载入口；页脚提供发布说明、历史版本和产品导航。
 
 ## 浏览器标签
 

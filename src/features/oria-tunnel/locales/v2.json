@@ -120,7 +120,7 @@
     "setup": "配置 OriaSSH",
     "work": "在服务器上工作",
     "heroTitle": "让本机 Agent 接手 SSH 工作",
-    "heroIntro": "在一张连接图上管理主机、服务和转发。OriaSSH 2.0 新增 Agent CLI，让 Codex 沿用你的 SSH 会话排错、开发和部署。远端无需安装 Agent。",
+    "heroIntro": "在一张连接图上管理主机、服务和转发。欢迎设置中即可开启 CLI 并添加 OriaSSH Skill，让本机 Agent 通过现有 SSH 会话排错、开发和部署。",
     "explore": "体验 Agent CLI",
     "heroAlt": "连接图与 Codex 正在协作的 SSH 终端",
     "details": "详情"
@@ -246,7 +246,7 @@
     "setup": "設定 OriaSSH",
     "work": "在伺服器上工作",
     "heroTitle": "讓本機 Agent 接手 SSH 工作",
-    "heroIntro": "在一張連線圖上管理主機、服務與轉發。OriaSSH 2.0 新增 Agent CLI，讓 Codex 使用既有 SSH 工作階段排錯、開發及部署。遠端無需安裝 Agent。",
+    "heroIntro": "在一張連線圖上管理主機、服務與轉發。初始設定時即可啟用 CLI 並加入 OriaSSH Skill，讓本機 Agent 透過既有的 SSH 工作階段排除問題、開發與部署。",
     "explore": "體驗 Agent CLI",
     "heroAlt": "連線圖與 Codex 正在協作的 SSH 終端機",
     "details": "詳情"
@@ -372,7 +372,7 @@
     "setup": "Configure OriaSSH",
     "work": "Work on a server",
     "heroTitle": "Put your local agent to work over SSH",
-    "heroIntro": "Map your hosts, services and tunnels in one workspace. With Agent CLI in OriaSSH 2.0, Codex can troubleshoot, build and deploy through your existing SSH sessions. The agent runs on your computer.",
+    "heroIntro": "Map hosts, services, and tunnels in one workspace. Enable the CLI and add the OriaSSH Skill during setup so your local agent can troubleshoot, build, and deploy through existing SSH sessions.",
     "explore": "Explore Agent CLI",
     "heroAlt": "Connection map and a live SSH terminal shared with Codex",
     "details": "Details"
@@ -498,7 +498,7 @@
     "setup": "OriaSSH を設定",
     "work": "サーバーで作業",
     "heroTitle": "ローカルの Agent と SSH で作業",
-    "heroIntro": "ホスト、サービス、転送をひとつの接続図で管理。OriaSSH 2.0 の Agent CLI では、手元の Codex が既存の SSH セッションで調査・開発・デプロイを行えます。",
+    "heroIntro": "ホスト、サービス、転送をひとつの接続図で管理。初期設定で CLI を有効にして OriaSSH Skill を追加すると、手元の Agent が既存の SSH セッションで調査・開発・デプロイを行えます。",
     "explore": "Agent CLI を体験",
     "heroAlt": "接続図と Codex が共有する SSH 端末",
     "details": "詳細"
@@ -624,7 +624,7 @@
     "setup": "OriaSSH 설정",
     "work": "서버에서 작업",
     "heroTitle": "로컬 Agent와 함께하는 SSH 작업",
-    "heroIntro": "하나의 연결도에서 호스트, 서비스, 터널을 관리하세요. OriaSSH 2.0의 Agent CLI로 내 컴퓨터의 Codex가 기존 SSH 세션에서 문제를 해결하고 빌드와 배포를 수행합니다.",
+    "heroIntro": "하나의 연결도에서 호스트, 서비스, 터널을 관리하세요. 처음 설정할 때 CLI를 켜고 OriaSSH Skill을 추가하면 로컬 Agent가 기존 SSH 세션에서 문제를 해결하고 빌드와 배포를 수행할 수 있습니다.",
     "explore": "Agent CLI 체험",
     "heroAlt": "연결도와 Codex가 공유하는 SSH 터미널",
     "details": "상세"
@@ -750,7 +750,7 @@
     "setup": "OriaSSH einrichten",
     "work": "Auf dem Server arbeiten",
     "heroTitle": "Mit dem lokalen Agenten über SSH arbeiten",
-    "heroIntro": "Verwalte Hosts, Dienste und Tunnel in einer Ansicht. Mit der Agent CLI in OriaSSH 2.0 kann Codex bestehende SSH-Sitzungen für Fehlersuche, Entwicklung und Deployment nutzen. Der Agent läuft auf deinem Rechner.",
+    "heroIntro": "Verwalte Hosts, Dienste und Tunnel in einer Ansicht. Aktiviere bei der Einrichtung die CLI und füge den OriaSSH Skill hinzu. Dein lokaler Agent kann dann bestehende SSH-Sitzungen für Fehlersuche, Entwicklung und Deployment nutzen.",
     "explore": "Agent CLI ausprobieren",
     "heroAlt": "Verbindungsplan und mit Codex geteiltes SSH-Terminal",
     "details": "Details"
@@ -876,7 +876,7 @@
     "setup": "Configurer OriaSSH",
     "work": "Travailler sur un serveur",
     "heroTitle": "Travaillez en SSH avec votre agent local",
-    "heroIntro": "Gérez vos hôtes, services et tunnels sur un même schéma. Avec Agent CLI dans OriaSSH 2.0, Codex peut diagnostiquer, développer et déployer via vos sessions SSH existantes, depuis votre ordinateur.",
+    "heroIntro": "Gérez vos hôtes, services et tunnels sur un même schéma. Activez la CLI et ajoutez le Skill OriaSSH lors de la configuration pour que votre agent local puisse diagnostiquer des problèmes, développer et déployer via vos sessions SSH existantes.",
     "explore": "Découvrir Agent CLI",
     "heroAlt": "Schéma de connexion et terminal SSH partagé avec Codex",
     "details": "Détails"
@@ -1002,7 +1002,7 @@
     "setup": "Настроить OriaSSH",
     "work": "Работать на сервере",
     "heroTitle": "Работайте по SSH с локальным агентом",
-    "heroIntro": "Управляйте хостами, сервисами и туннелями на одной схеме. С Agent CLI в OriaSSH 2.0 локальный Codex использует ваши SSH-сессии для диагностики, разработки и развёртывания.",
+    "heroIntro": "Управляйте хостами, сервисами и туннелями на одной схеме. При первом запуске включите CLI и добавьте навык OriaSSH. Ваш локальный агент сможет использовать открытые SSH-сеансы для диагностики, разработки и развёртывания.",
     "explore": "Посмотреть Agent CLI",
     "heroAlt": "Схема подключений и SSH-терминал, доступный Codex",
     "details": "Подробнее"

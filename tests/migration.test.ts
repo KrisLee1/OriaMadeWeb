@@ -108,7 +108,7 @@ test('Download selection handles architecture hints, reduced user agents and mob
 })
 
 test('All installer links match the configured release and download copy covers eight languages',()=>{
- assert.equal(tunnelRelease.version,'v2.0.0')
+ assert.equal(tunnelRelease.version,'v2.1.0')
  assert.equal(installers.length,4)
  assert.ok(Number.isFinite(Date.parse(tunnelRelease.publishedAt)))
  assert.equal(Object.keys(tunnelRelease.assets).length,6)
